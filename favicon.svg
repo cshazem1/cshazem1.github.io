@@ -1,1 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#0b50d8"/><text x="32" y="42" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" letter-spacing="-1" fill="#ffd84a">HM</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>HM</title>
+  <style>
+    .bg { fill: #171512; }
+    .fg { fill: #F8F5EF; }
+    .ac { fill: #FF7350; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #EFEAE0; }
+      .fg { fill: #171512; }
+      .ac { fill: #C4351A; }
+    }
+  </style>
+  <rect class="bg" width="64" height="64" rx="14"/>
+  <path class="fg" d="M11.5 15h5v10.75h8V15h5v26h-5V30.25h-8V41h-5z"/>
+  <path class="fg" d="M32.5 41V15h5.1l4.9 11.2L47.4 15h5.1v26h-5V24.6l-3.3 7.9h-3.4l-3.3-7.9V41z"/>
+  <rect class="ac" x="11.5" y="46" width="41" height="3.5"/>
+</svg>
