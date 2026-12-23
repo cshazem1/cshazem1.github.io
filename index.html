@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hazem Mahmoud portfolio</title>
+<meta name="claude:search" content="Portfolio website of Hazem Mahmoud Mohamed, a Flutter developer in Egypt. Shows published mobile apps with real store screenshots and store links, a pub.dev package, work history, skills, certificates and contact details. Bold blue poster-style opening with a row of app screens, then a full-colour band for each app. Also: CV, resume, personal site.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Flutter developer in Egypt. Seven apps live on Google Play and the App Store, and a published audio room package on pub.dev.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1218);--ink:light-dark(#10131a,#f1f3f7);--soft:light-dark(#4a5160,#b4bac6);--line:light-dark(#d9dce3,#2d323d);--blue:#0b50d8;--sun:#ffd84a;--link:light-dark(#0b50d8,#8fb4ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Onest,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+h1{font-size:clamp(36px,5.4vw,52px);line-height:1.05;font-weight:700;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(32px,4.2vw,46px);line-height:1.05;font-weight:700;letter-spacing:-.02em}
+h3{font-size:21px;line-height:1.25;font-weight:600}
+img{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:6px}
+.band{padding-block:clamp(48px,7vw,96px)}
+.in{width:min(1240px,100% - max(10vw,32px));margin-inline:auto}
+
+.hero{background:var(--blue);color:#fff;overflow:hidden}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px;padding-block:14px}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500}
+nav a:hover{text-decoration:underline}
+nav div{display:flex;gap:22px}
+.intro{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 56px;align-items:end;padding-block:clamp(24px,4vw,52px) clamp(28px,4vw,48px)}
+.intro p{max-width:46ch}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:12px;border:2px solid currentColor;background:none;color:inherit;font:600 16px Onest,"Segoe UI",sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{text-decoration:underline}
+.btn.main{background:var(--sun);border-color:var(--sun);color:#10131a}
+.wall{display:flex;justify-content:center;gap:clamp(10px,1.6vw,22px);height:clamp(270px,36vw,450px);margin-inline:-40px}
+.wall img{flex:none;width:clamp(138px,17.5vw,232px);height:max-content;border-radius:clamp(14px,1.8vw,24px);box-shadow:0 18px 40px #03205f80}
+.wall img:nth-child(even){margin-top:clamp(28px,4.5vw,64px)}
+
+.facts{background:var(--sun);color:#10131a}
+.facts ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 40px;padding-block:28px}
+.facts b{display:block;font-size:clamp(32px,4.4vw,48px);line-height:1.1;letter-spacing:-.02em}
+
+.app{background:var(--c);color:var(--t,#fff)}
+.app .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px clamp(36px,6vw,88px);align-items:center}
+.app:nth-of-type(even) .copy{order:2}
+.head{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.head img{width:60px;height:60px;border-radius:14px;background:#fff}
+.app .role{font-weight:600;margin-bottom:10px}
+.app .copy>p{max-width:56ch}
+.app li{padding:11px 0;border-top:1px solid color-mix(in srgb,currentColor 32%,transparent)}
+.app .copy ul{margin-top:20px}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.4vw,18px)}
+.shots img{width:100%;border-radius:clamp(10px,1.4vw,20px);box-shadow:0 12px 30px #0004}
+
+.kit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(40px,6vw,88px);margin-top:32px}
+.kit p{color:var(--soft);margin-top:10px;max-width:60ch}
+.kit .big{font-size:clamp(40px,6vw,68px);font-weight:700;line-height:1;letter-spacing:-.03em;color:var(--link);margin:22px 0 6px}
+.seats{display:grid;grid-template-columns:repeat(4,64px);gap:14px 18px;margin-top:24px;font-size:13px;text-align:center;color:var(--soft)}
+.seats svg{display:block;width:64px;height:64px;margin-bottom:4px}
+
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 40px;margin-top:32px}
+.more .head{margin-bottom:12px}
+.more p{color:var(--soft)}
+.links{display:flex;flex-wrap:wrap;gap:0 20px}
+.links a{display:inline-flex;align-items:center;min-height:44px;color:var(--link);font-weight:600}
+
+.job{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1.4fr);gap:6px 32px;padding-block:22px;border-top:1px solid var(--line)}
+.job p{color:var(--soft)}
+.rows{margin-top:32px;border-bottom:1px solid var(--line)}
+.now{justify-self:start;align-self:start;background:var(--sun);color:#10131a;border-radius:8px;padding:2px 10px;font-weight:600}
+
+.skills{background:light-dark(#10131a,#1a1f2a);color:#fff}
+.skills dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 48px;margin:32px 0 0}
+.skills dt{color:var(--sun);font-weight:600;margin-bottom:4px}
+.skills dd{margin:0}
+
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(40px,6vw,88px)}
+.edu h2{margin-bottom:22px}
+.edu p{color:var(--soft);margin-top:6px}
+.edu li{border-top:1px solid var(--line);padding:8px 0}
+.edu li a{display:flex;align-items:center;min-height:36px;color:var(--link);font-weight:500}
+.edu li span{display:flex;align-items:center;min-height:36px}
+
+.end{background:var(--blue);color:#fff}
+.end .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px 56px;align-items:end}
+.mail{display:block;font-size:clamp(19px,3vw,34px);font-weight:600;margin-top:18px;overflow-wrap:anywhere}
+.end li{border-top:1px solid #ffffff59}
+.end li a{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:50px;text-decoration:none}
+.end li a:hover{text-decoration:underline}
+
+@media(max-width:900px){.job{grid-template-columns:150px minmax(0,1fr)}.job p{grid-column:2}.skills dl,.more{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){
+.intro,.app .in,.kit,.more,.edu,.end .in,.job{grid-template-columns:minmax(0,1fr)}
+.app:nth-of-type(even) .copy{order:0}.job p{grid-column:1}
+.facts ul{grid-template-columns:minmax(0,1fr);gap:14px}.facts li{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center}
+nav div{gap:18px}}
+@media(max-width:460px){.skills dl{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <div class="in">
+    <nav aria-label="Main"><a href="#top">Hazem Mahmoud</a><div><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div></nav>
+    <div class="intro">
+      <h1>Flutter developer with seven apps live on the stores</h1>
+      <div>
+        <p>I’m Hazem Mahmoud Mohamed, based in Egypt. I build Android and iOS apps from first screen to store release: EV charging, e-commerce, healthcare, booking and live audio.</p>
+        <div class="btns"><a class="btn main" href="#work">See the apps</a><a class="btn" href="#contact">Contact me</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="wall" role="img" aria-label="Store screens from Sahm Araby, EV Cozmo, Rashed, Stylist, Afiti and HNE Futures">
+    <img src="img/sahm_4.jpg" alt=""><img src="img/ev_3.jpg" alt=""><img src="img/rashed_0.jpg" alt=""><img src="img/style_0.jpg" alt=""><img src="img/afiti_1.jpg" alt=""><img src="img/hne_3.jpg" alt="">
+  </div>
+</header>
+
+<div class="facts"><ul class="in">
+  <li><b>7</b>apps live on Google Play or the App Store</li>
+  <li><b>40%</b>faster loading on the Sahm Araby store app</li>
+  <li><b>95%</b>faster book loading in the Dr Omar Kamel app</li>
+</ul></div>
+
+<main>
+<div id="work"></div>
+
+<section class="band"><div class="in">
+  <h2>Live audio rooms</h2>
+  <div class="kit">
+    <div>
+      <h3>utd_audio_room_kit on pub.dev</h3>
+      <p>A Flutter package that adds live audio rooms to an app: WebRTC streaming, seat and mic management, speak requests, reconnection and Picture-in-Picture.</p>
+      <div class="big">5,400+</div>
+      <span>downloads in 30 days, pub.dev, December 2026</span>
+      <div class="links"><a href="https://pub.dev/packages/utd_audio_room_kit">View on pub.dev</a></div>
+    </div>
+    <div>
+      <h3>Eagle, a white-label social app</h3>
+      <p>Sold to multiple clients. Live audio and video rooms with LiveKit and ZEGOCLOUD, real-time chat, reels, virtual gifts and in-app purchases, across 16 feature modules in Clean Architecture with BLoC and Firebase.</p>
+      <div class="seats" id="seats" role="img" aria-label="Illustration of an audio room with eight seats"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+  <h2>More client work</h2>
+  <div class="more">
+    <div><div class="head"><img src="img/sahm_icon.jpg" alt=""><h3>Sahm Araby</h3></div><p>E-commerce for locally made products. I built new screens, integrated APIs and Google Maps with Cubit, and made loading 40% faster.</p><div class="links"><a href="https://play.google.com/store/apps/details?id=com.newSahmaraby.app">Google Play</a><a href="https://apps.apple.com/us/app/id6755391700">App Store</a></div></div>
+    <div><div class="head"><img src="img/omar_icon.jpg" alt=""><h3>Dr Omar Kamel</h3></div><p>A library of religious books and audio. I improved audio playback, fixed overlapping sound and made book loading 95% faster.</p><div class="links"><a href="https://play.google.com/store/apps/details?id=com.okamel.doctoromar">Google Play</a></div></div>
+    <div><div class="head" style="min-height:60px"><h3>Rateel Taxi</h3></div><p>Ride booking for the Iraqi market, with GPS tracking, payments and driver verification.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="experience" style="padding-top:0"><div class="in">
+  <h2>Experience</h2>
+  <div class="rows" id="jobs"></div>
+</div></section>
+
+<section class="band skills"><div class="in">
+  <h2>What I work with</h2>
+  <dl>
+    <div><dt>Core</dt><dd>Flutter, Dart, OOP, data structures, responsive UI</dd></div>
+    <div><dt>State and architecture</dt><dd>BLoC, Cubit, Riverpod, Provider, Clean Architecture, MVVM</dd></div>
+    <div><dt>Real time and networking</dt><dd>WebRTC, LiveKit, ZEGOCLOUD, gRPC, Dio, Http</dd></div>
+    <div><dt>Firebase</dt><dd>Authentication, Firestore, Cloud Storage, Crashlytics, Remote Config, App Distribution</dd></div>
+    <div><dt>Local data and native</dt><dd>Hive, SQLite, Shared Preferences, Kotlin, Java for Android</dd></div>
+    <div><dt>Testing and delivery</dt><dd>Bloc Test, Mockito, Codemagic, GitHub Actions</dd></div>
+  </dl>
+</div></section>
+
+<section class="band"><div class="in edu">
+  <div>
+    <h2>Education</h2>
+    <h3>Bachelor’s degree in Computer Science</h3>
+    <p>Tanta University, Faculty of Science, 2018 – 2022</p>
+    <p>Graduation project: a native Android food ordering app in Java with Firebase.</p>
+    <div class="links"><a href="https://github.com/cshazem1/food_app">Project on GitHub</a></div>
+    <p>Languages: Arabic (native), English (very good, spoken and written)</p>
+  </div>
+  <div>
+    <h2>Certificates</h2>
+    <ul>
+      <li><a href="https://drive.google.com/file/d/13ZMQXmMMBRnCeurvWoq8WPYnpRkk0PKA/view">DEPI mobile development, MCIT grant</a></li>
+      <li><a href="https://www.udemy.com/certificate/UC-bee448ee-a575-418f-9205-88d2407abe3f/">Flutter Advanced: Bloc and MVVM Pattern</a></li>
+      <li><a href="https://www.udemy.com/certificate/UC-584dac90-47e8-4da9-b6dd-0767b7f5f027/">Responsive &amp; Adaptive UI Design</a></li>
+      <li><a href="https://www.udemy.com/certificate/UC-0a6c748c-c55d-4739-aa22-8379643424e0/">Complete Flutter &amp; Dart Development</a></li>
+      <li><span>Deep Dive into Clean Architecture in Flutter</span></li>
+    </ul>
+  </div>
+</div></section>
+</main>
+
+<footer class="band end" id="contact"><div class="in">
+  <div>
+    <h2>Have an app to build?</h2>
+    <a class="mail" href="mailto:hazem.mahmoud.m1@gmail.com">hazem.mahmoud.m1@gmail.com</a>
+    <div class="btns"><button class="btn main" id="copy" type="button">Copy email</button></div>
+  </div>
+  <ul>
+    <li><a href="tel:+201558368864"><span>Phone</span><span>+20 155 836 8864</span></a></li>
+    <li><a href="https://www.linkedin.com/in/hazem-mahmoud-mohamed-615996338/"><span>LinkedIn</span><span>Hazem Mahmoud Mohamed</span></a></li>
+    <li><a href="https://github.com/cshazem1"><span>GitHub</span><span>cshazem1</span></a></li>
+  </ul>
+</div></footer>
+
+<script>
+{
+const play='https://play.google.com/store/apps/details?id=',ios='https://apps.apple.com/us/app/id';
+const apps=[
+{n:'EV Cozmo',k:'ev',c:'#12343d',s:[0,2,4],r:'HNE Futures, full time',d:'A companion app for electric car owners, from finding a charger to buying the car.',
+ p:['Interactive map of charging stations','Route planner that predicts battery % at every stop','AI-backed comparison, station and search results','Marketplace for EVs, chargers, accessories and micro-mobility, with rewards'],l:[['App Store',ios+'6504797651']]},
+{n:'Rashed',k:'rashed',c:'#f58a1f',t:'#1c1006',s:[0,1,3],r:'Services marketplace',d:'Connects artisans and technicians with customers in their area.',
+ p:['Customers find a technician by specialty','Technicians get more work close to home'],l:[['Google Play',play+'com.rashed.altromeda']]},
+{n:'Stylist',k:'style',c:'#34154f',s:[0,1,2],r:'Service provider app',d:'Service management and booking for salons and home-service providers.',
+ p:['Dashboard stats and segmented booking tabs','Booking cards with date, time, client, location and actions','Riverpod, Freezed, Dio, gRPC and real-time updates in Clean Architecture'],l:[['Google Play',play+'com.nasmatelafia.style'],['App Store',ios+'6766327981']]},
+{n:'Afiti',k:'afiti',c:'#cfe6fb',t:'#0c2a4d',s:[1,2,5],r:'Healthcare and pharmacy',d:'Medical services, product ads and medicine management in one app.',
+ p:['Add and edit ads with image upload and status control','Medicine management for pharmacies','In-app promotions and services'],l:[['Google Play',play+'com.health.altromeda'],['App Store',ios+'6762403310']]},
+{n:'HNE Futures',k:'hne',c:'#0a7885',s:[6,0,3],r:'EV charging, full time',d:'The charging app for HNE’s own EV chargers.',
+ p:['Find chargers nearby and along the way','Scan a charger’s QR code to start a session','Control and follow the charging session live'],l:[['Google Play',play+'app.hnefutures.com']]}];
+document.getElementById('work').innerHTML=apps.map(a=>`<section class="band app" style="--c:${a.c};--t:${a.t||'#fff'}"><div class="in"><div class="copy"><div class="head"><img src="img/${a.k}_icon.jpg" alt=""><h2>${a.n}</h2></div><p class="role">${a.r}</p><p>${a.d}</p><ul>${a.p.map(x=>`<li>${x}</li>`).join('')}</ul><div class="btns">${a.l.map(([t,u])=>`<a class="btn" href="${u}" aria-label="${a.n} on ${t}">${t}</a>`).join('')}</div></div><div class="shots">${a.s.map((i,j)=>`<img src="img/${a.k}_${i}.jpg" alt="${a.n} store screen ${j+1}" loading="lazy">`).join('')}</div></div></section>`).join('');
+
+const jobs=[
+['Apr 2026 – Present','UTD Software Company','Full time, hybrid','Develop and maintain Eagle, and published utd_audio_room_kit.',1],
+['Oct 2024 – Apr 2026','HNE Futures','Full time, hybrid','Built EV Cozmo and the HNE Futures charging app.'],
+['Jul 2024 – Oct 2024','Code Craft','Part time, remote','Developed Rateel Taxi.'],
+['May 2024 – Nov 2024','Tech4Life','Part time','Features and performance work on Sahm Araby and Dr Omar Kamel.'],
+['Apr 2024 – Oct 2024','DEPI','Internship, hybrid','Mobile development grant from Egypt’s Ministry of Communications and Information Technology: Flutter, Provider, Cubit, SQLite and Kotlin.']];
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="job"><span${j[4]?' class="now"':''}>${j[0]}</span><div><h3>${j[1]}</h3>${j[2]}</div><p>${j[3]}</p></div>`).join('');
+
+const seat=['#0b50d8','#f58a1f','#0a7885','#7a3fa8','#d83a6b','','',''];
+document.getElementById('seats').innerHTML=seat.map((c,i)=>`<div><svg viewBox="0 0 64 64" aria-hidden="true">${c?`<circle cx="32" cy="32" r="30" fill="none" stroke="${i<2?'#ffd84a':'transparent'}" stroke-width="4"/><circle cx="32" cy="32" r="26" fill="${c}"/><circle cx="32" cy="26" r="8.5" fill="#fff"/><path d="M15 49a17 14 0 0 1 34 0a26 26 0 0 1-34 0" fill="#fff"/>`:`<circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5"/><path d="M32 24v16M24 32h16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>`}</svg>${i<2?'Speaking':c?'Muted':'Open'}</div>`).join('');
+
+const b=document.getElementById('copy');
+b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('hazem.mahmoud.m1@gmail.com');b.textContent='Copied'}catch{b.textContent='Select the address above to copy'}setTimeout(()=>b.textContent='Copy email',2200)});
+}
+</script>
+</body>
+</html>
