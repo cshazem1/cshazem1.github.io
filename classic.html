@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hazem Mahmoud - Flutter Developer</title>
+<meta name="description" content="Hazem Mahmoud is a Flutter developer in Egypt with seven apps live on Google Play and the App Store, plus a live audio room package published on pub.dev.">
+<meta name="author" content="Hazem Mahmoud Mohamed">
+<link rel="canonical" href="https://cshazem1.github.io/">
+
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F8F5EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131210" media="(prefers-color-scheme: dark)">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hazem Mahmoud">
+<meta property="og:title" content="Hazem Mahmoud - Flutter Developer">
+<meta property="og:description" content="Flutter developer in Egypt. Seven apps live on Google Play and the App Store, plus a live audio room package published on pub.dev.">
+<meta property="og:url" content="https://cshazem1.github.io/">
+<meta property="og:image" content="https://cshazem1.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hazem Mahmoud - Flutter Developer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hazem Mahmoud - Flutter Developer">
+<meta name="twitter:description" content="Flutter developer in Egypt. Seven apps live on Google Play and the App Store, plus a live audio room package published on pub.dev.">
+<meta name="twitter:image" content="https://cshazem1.github.io/og.png">
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Hazem Mahmoud Mohamed",
+  "alternateName": "Hazem Mahmoud",
+  "jobTitle": "Flutter Developer",
+  "url": "https://cshazem1.github.io/",
+  "email": "mailto:hazem.mahmoud.m1@gmail.com",
+  "address": { "@type": "PostalAddress", "addressCountry": "EG" },
+  "sameAs": [
+    "https://www.linkedin.com/in/hazem-mahmoud-mohamed-615996338/",
+    "https://github.com/cshazem1"
+  ],
+  "knowsAbout": ["Flutter", "Dart", "BLoC", "Riverpod", "Clean Architecture", "Firebase", "WebRTC", "gRPC"]
+}
+</script>
+
+<style>
+/* ==========================================================================
+   Hazem Mahmoud - portfolio
+   One file. Order: fonts, tokens, base, parts, header, sections, motion.
+   To re-colour the page, edit the custom properties in :root (light) and in
+   the prefers-color-scheme block right under it (dark).
+   ========================================================================== */
+
+/* ---------- Fallback fonts sized to match the web fonts (no jump on swap) -- */
+@font-face {
+  font-family: "Instrument Serif Fallback";
+  src: local("Times New Roman"), local("TimesNewRomanPSMT"), local("Times");
+  size-adjust: 82.95%; ascent-override: 119.35%; descent-override: 37.37%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Instrument Serif Fallback";
+  font-style: italic;
+  src: local("Times New Roman Italic"), local("TimesNewRomanPS-ItalicMT"), local("Times Italic");
+  size-adjust: 87.63%; ascent-override: 112.97%; descent-override: 35.38%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("ArialMT"), local("Helvetica Neue"), local("Roboto");
+  size-adjust: 106.98%; ascent-override: 90.67%; descent-override: 22.43%; line-gap-override: 0%;
+}
+
+/* ---------- Tokens --------------------------------------------------------- */
+:root {
+  color-scheme: light dark;
+
+  /* Palette: paper, ink, one accent */
+  --paper: #F8F5EF;                       /* page */
+  --paper-2: #F0ECE3;                     /* quiet panels */
+  --paper-veil: rgba(248, 245, 239, .88); /* sticky header */
+  --ink: #171512;                         /* text, strong rules, solid buttons */
+  --ink-2: #55504A;                       /* body copy */
+  --ink-3: #6E675D;                       /* labels, captions */
+  --rule: #DCD6CA;                        /* hairlines */
+  --accent: #C4351A;                      /* the one accent */
+  --on-accent: #FFFFFF;
+  --edge: rgba(23, 21, 18, .10);          /* hairline around screenshots */
+  --bezel: #1F1D1A;                       /* frame around bare app screens */
+  --shadow: 0 1px 1px rgba(23, 21, 18, .05), 0 12px 26px -12px rgba(23, 21, 18, .22), 0 30px 60px -30px rgba(23, 21, 18, .30);
+
+  /* Type */
+  --serif: "Instrument Serif", "Instrument Serif Fallback", "Times New Roman", Times, serif;
+  --sans: Inter, "Inter Fallback", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* Layout */
+  --wrap: 1120px;
+  --gutter: clamp(20px, 6.2vw, 64px);
+  --header-h: 60px;
+  --radius: 16px;
+
+  /* Motion */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+@media (min-width: 960px) {
+  :root { --header-h: 68px; }
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #131210;
+    --paper-2: #1C1A17;
+    --paper-veil: rgba(19, 18, 16, .86);
+    --ink: #EFEAE0;
+    --ink-2: #BDB6A9;
+    --ink-3: #948D80;
+    --rule: #2F2C27;
+    --accent: #FF7350;
+    --on-accent: #171512;
+    --edge: rgba(255, 255, 255, .12);
+    --bezel: #38342E;
+    --shadow: 0 18px 40px -18px rgba(0, 0, 0, .8);
+  }
+}
+
+/* The closing band (contact + footer) is ink in both themes. */
+.band {
+  --paper: #171512;
+  --paper-2: #22201C;
+  --ink: #EFEAE0;
+  --ink-2: #BDB6A9;
+  --ink-3: #948D80;
+  --rule: #35322D;
+  --accent: #FF7350;
+  --on-accent: #171512;
+  background: var(--paper);
+  color: var(--ink);
+}
+@media (prefers-color-scheme: dark) {
+  .band { --paper: #1C1A17; --paper-2: #26231F; --rule: #3A362F; }
+}
+
+/* ---------- Base ----------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 24px);
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 clamp(1rem, .96rem + .2vw, 1.0625rem)/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img, svg { display: block; }
+img { max-width: 100%; height: auto; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+code { font-family: var(--mono); font-size: .92em; }
+::selection { background: var(--accent); color: var(--on-accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.wrap { width: min(var(--wrap), 100% - 2 * var(--gutter)); margin-inline: auto; }
+
+.skip {
+  position: absolute; left: 16px; top: -120px; z-index: 100;
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px;
+  border-radius: 999px; background: var(--ink); color: var(--paper);
+  font-weight: 600; text-decoration: none;
+}
+.skip:focus { top: 12px; }
+
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* ---------- Parts: labels, icons, buttons, links, screenshot frames -------- */
+.label {
+  font-size: .75rem; font-weight: 600; line-height: 1.4;
+  letter-spacing: .09em; text-transform: uppercase; color: var(--ink-3);
+}
+
+.i {
+  flex: none; width: 16px; height: 16px;
+  fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+  transition: transform .3s var(--ease);
+}
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 22px;
+  border: 1px solid var(--ink); border-radius: 999px;
+  background: transparent; color: var(--ink);
+  font: 600 .9375rem/1 var(--sans); text-decoration: none; white-space: nowrap;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: background-color .25s, border-color .25s, color .25s, transform .2s var(--ease);
+}
+.btn--solid { background: var(--ink); color: var(--paper); }
+.btn--sm { min-height: 44px; padding: 0 18px; font-size: .875rem; }
+.btn:active { transform: scale(.97); }
+@media (hover: hover) {
+  .btn:hover { background: var(--ink); color: var(--paper); }
+  .btn--solid:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .btn:hover .i-ext { transform: translate(2px, -2px); }
+  .btn:hover .i-down, .btn:hover .i-file { transform: translateY(2px); }
+}
+
+/* Text link: a quiet underline that redraws in the accent on hover */
+.link {
+  position: relative; display: inline-flex; align-items: center; gap: 6px;
+  min-height: 44px; font-weight: 600; font-size: .9375rem; text-decoration: none;
+}
+.link::before, .link::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 9px; height: 1px;
+  background: var(--ink-3);
+}
+.link::after {
+  background: var(--accent); height: 2px; bottom: 8px;
+  transform: scaleX(0); transform-origin: 0 50%;
+  transition: transform .45s var(--ease);
+}
+.link:active { color: var(--accent); }
+@media (hover: hover) {
+  .link:hover::after { transform: scaleX(1); }
+  .link:hover .i-ext { transform: translate(2px, -2px); }
+}
+
+/* Screenshot frame: rounded card with a hairline edge and a soft shadow */
+.frame {
+  position: relative; display: block; overflow: hidden; isolation: isolate;
+  border-radius: var(--radius); background: var(--paper-2); box-shadow: var(--shadow);
+}
+.frame::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--edge); pointer-events: none;
+}
+.frame img { width: 100%; }
+/* Several store images that continue into each other, shown as one picture */
+.frame--join { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.frame--join img + img { margin-left: -1px; width: calc(100% + 1px); max-width: none; }
+/* Bare app screens get a slim device edge */
+.frame--device { border: 5px solid var(--bezel); border-radius: 26px; background: var(--bezel); }
+.frame--device img { border-radius: 20px; }
+.frame--device::after { display: none; }
+
+/* ---------- Header --------------------------------------------------------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--paper-veil);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  backdrop-filter: saturate(1.4) blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: border-color .3s;
+}
+.site-header.is-scrolled { border-bottom-color: var(--rule); }
+
+.progress {
+  position: absolute; left: 0; top: 0; width: 100%; height: 2px;
+  background: var(--accent); transform: scaleX(0); transform-origin: 0 50%;
+}
+
+.bar { display: flex; align-items: center; gap: 8px 20px; min-height: var(--header-h); }
+
+.brand {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-right: auto;
+  font-size: .9375rem; font-weight: 600; text-decoration: none; white-space: nowrap;
+}
+.mark { width: 30px; height: 30px; transition: transform .3s var(--ease); }
+.mark-bg { fill: var(--ink); }
+.mark-fg { fill: var(--paper); }
+.mark-ac { fill: var(--accent); }
+.brand:active .mark { transform: scale(.94); }
+.brand-name { transition: opacity .3s var(--ease), transform .3s var(--ease), visibility 0s; }
+/* With scripting on, the name joins the mark once the headline has scrolled away */
+.js .site-header:not(.is-past-title) .brand-name {
+  opacity: 0; visibility: hidden; transform: translateY(5px);
+  transition: opacity .2s, transform .2s, visibility 0s .2s;
+}
+
+.nav ul { display: flex; gap: 2px; }
+.nav a {
+  position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px;
+  font-size: .875rem; font-weight: 500; color: var(--ink-2); text-decoration: none; white-space: nowrap;
+  transition: color .2s;
+}
+.nav a::after {
+  content: ""; position: absolute; left: 12px; right: 12px; bottom: 9px; height: 2px;
+  background: var(--accent); transform: scaleX(0); transform-origin: 0 50%;
+  transition: transform .4s var(--ease);
+}
+.nav a[aria-current] { color: var(--ink); }
+.nav a[aria-current]::after { transform: scaleX(1); }
+.nav a:active { color: var(--accent); }
+@media (hover: hover) {
+  .nav a:hover { color: var(--ink); }
+  .nav a:hover::after { transform: scaleX(1); }
+}
+
+.menu-btn {
+  display: none; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  width: 44px; height: 44px; margin-right: -10px; padding: 0;
+  border: 0; border-radius: 50%; background: none; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.menu-btn span { display: block; width: 20px; height: 1.5px; background: currentColor; transition: transform .3s var(--ease); }
+.menu-btn[aria-expanded="true"] span:first-child { transform: translateY(3.75px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+
+/* Phones and tablets: the links fold into a menu (a plain row when scripting is off) */
+@media (max-width: 959px) {
+  .bar { flex-wrap: wrap; }
+  .cv-long { display: none; }
+  .nav { order: 5; width: 100%; overflow-x: auto; scrollbar-width: none; margin-inline: -12px; }
+  .nav::-webkit-scrollbar { display: none; }
+
+  .js .bar { flex-wrap: nowrap; }
+  .js .menu-btn { display: inline-flex; }
+  .js .nav {
+    position: absolute; left: 0; right: 0; top: 100%; width: auto; margin: 0; overflow: visible;
+    background: var(--paper); border-bottom: 1px solid var(--rule);
+    box-shadow: 0 30px 40px -30px rgba(0, 0, 0, .35);
+    opacity: 0; visibility: hidden; transform: translateY(-6px);
+    transition: opacity .25s var(--ease), transform .3s var(--ease), visibility 0s .3s;
+  }
+  .js .nav.is-open { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .js .nav ul { flex-direction: column; gap: 0; width: min(var(--wrap), 100% - 2 * var(--gutter)); margin-inline: auto; padding: 2px 0 14px; }
+  .js .nav a { display: flex; min-height: 52px; padding: 0; font-size: 1.0625rem; color: var(--ink); border-bottom: 1px solid var(--rule); }
+  .js .nav li:last-child a { border-bottom: 0; }
+  .js .nav a::after { position: static; flex: none; order: -1; width: 14px; margin-right: 0; transition: none; display: none; }
+  .js .nav a[aria-current]::after { display: block; margin-right: 12px; }
+}
+
+/* ---------- Hero ----------------------------------------------------------- */
+.hero { padding-top: clamp(20px, 2.8vw, 36px); }
+.hero-top { display: grid; gap: clamp(18px, 2.6vw, 28px) 56px; }
+.hero-title { container-type: inline-size; min-width: 0; }
+
+.kicker {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px;
+  margin-bottom: clamp(14px, 2vw, 22px);
+}
+.kicker span + span::before {
+  content: ""; display: inline-block; width: 18px; height: 1px; margin-right: 14px;
+  background: currentColor; vertical-align: middle;
+}
+
+.hero h1 {
+  font-family: var(--serif); font-weight: 400; line-height: .96; letter-spacing: -.018em;
+  font-size: clamp(2.75rem, 13.2vw, 6.125rem);
+}
+/* Sized from its own column, so the longest line always fits */
+@supports (font-size: 1cqi) {
+  .hero h1 { font-size: clamp(2.75rem, 15.4cqi, 6.125rem); }
+}
+.hero h1 .line, .hero h1 .line > span { display: block; }
+.hero h1 em { position: relative; display: inline-block; font-style: italic; }
+.hero h1 em::after {
+  content: ""; position: absolute; left: .03em; right: .05em; bottom: -.1em; height: max(2px, .034em);
+  background: var(--accent); transform-origin: 0 50%;
+}
+
+.hero-side { display: grid; gap: clamp(18px, 2.4vw, 24px); min-width: 0; }
+.lede { max-width: 34em; font-size: clamp(1rem, .95rem + .35vw, 1.125rem); color: var(--ink-2); }
+.hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.hero-actions .btn { padding-inline: 12px; }
+.hero-apps { padding-top: 16px; border-top: 1px solid var(--rule); }
+.app-icons { display: flex; gap: clamp(6px, 2vw, 10px); margin-top: 10px; }
+.app-icons img { width: clamp(34px, 9.4vw, 40px); border-radius: 24%; box-shadow: 0 0 0 1px var(--edge); }
+
+@media (min-width: 480px) {
+  .hero-actions { display: flex; flex-wrap: wrap; }
+  .hero-actions .btn { padding-inline: 22px; }
+}
+@media (min-width: 700px) {
+  .hero-side { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 48px; align-items: start; }
+  .lede { grid-row: span 2; }
+}
+@media (min-width: 1100px) {
+  .hero-top { grid-template-columns: minmax(0, 1fr) 22rem; align-items: end; }
+  .hero h1 { font-size: clamp(4rem, 6.3vw, 6.125rem); }
+  @supports (font-size: 1cqi) {
+    .hero h1 { font-size: clamp(2.75rem, 15.4cqi, 6.125rem); }
+  }
+  .hero-side { grid-template-columns: minmax(0, 1fr); }
+  .lede { grid-row: auto; }
+}
+
+/* The row of app screens under the headline; each one leads to its case study */
+.plates {
+  display: flex; gap: 12px; margin: clamp(28px, 3.4vw, 40px) calc(var(--gutter) * -1) 0;
+  padding: 4px var(--gutter) 8px; overflow-x: auto; scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--gutter); scrollbar-width: none;
+}
+.plates::-webkit-scrollbar { display: none; }
+.plates li { flex: none; width: min(38vw, 168px); scroll-snap-align: start; }
+.plate { display: block; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.plate .frame { aspect-ratio: 460 / 800; transition: transform .5s var(--ease); }
+.plate .frame img { height: 100%; object-fit: cover; object-position: 50% 0; }
+.plate-cap { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1px 8px; align-items: baseline; margin-top: 12px; }
+.plate-no { font-size: .75rem; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
+.plate-name { position: relative; justify-self: start; font-size: .9375rem; font-weight: 600; line-height: 1.35; }
+.plate-name::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: currentColor;
+  transform: scaleX(0); transform-origin: 0 50%; transition: transform .45s var(--ease);
+}
+.plate-kind { grid-column: 2; font-size: .8125rem; line-height: 1.35; color: var(--ink-3); }
+.plate:active .frame { transform: scale(.985); }
+@media (hover: hover) {
+  .plate:hover .frame { transform: translateY(-6px); }
+  .plate:hover .plate-name::after { transform: scaleX(1); }
+}
+@media (min-width: 700px) {
+  .plates {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(12px, 2vw, 24px);
+    margin-inline: 0; padding: 0; overflow: visible; scroll-snap-type: none;
+  }
+  .plates li { width: auto; }
+}
+
+/* Proof points */
+.proof {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: clamp(36px, 5.5vw, 64px); border-top: 1px solid var(--ink);
+}
+.proof li { padding: 18px 12px 20px 0; border-bottom: 1px solid var(--rule); }
+.proof li:nth-child(even) { padding-left: 18px; border-left: 1px solid var(--rule); }
+.proof li:last-child { grid-column: 1 / -1; }
+.proof b { display: block; font: 400 clamp(2.75rem, 5.6vw, 4.5rem)/1 var(--serif); letter-spacing: -.01em; }
+.proof span { display: block; max-width: 24ch; margin-top: 8px; font-size: .875rem; line-height: 1.45; color: var(--ink-2); }
+.proof li:last-child span { max-width: 34ch; }
+@media (min-width: 900px) {
+  .proof { grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 1px solid var(--rule); }
+  .proof li, .proof li:nth-child(even) { padding: 26px 16px 28px 24px; border-bottom: 0; border-left: 1px solid var(--rule); }
+  .proof li:first-child { padding-left: 0; border-left: 0; }
+  .proof li:last-child { grid-column: auto; }
+  .proof li:last-child span { max-width: 24ch; }
+}
+
+/* ---------- Sections ------------------------------------------------------- */
+.section { padding-block: clamp(64px, 9vw, 128px) 0; }
+.section:last-of-type { padding-bottom: clamp(64px, 9vw, 128px); }
+
+.sec-head {
+  display: grid; gap: 10px 48px; padding-top: 18px; margin-bottom: clamp(32px, 5vw, 60px);
+  border-top: 1px solid var(--ink);
+}
+.sec-head h2 { font: 400 clamp(2.5rem, 7.4vw, 4.5rem)/1 var(--serif); letter-spacing: -.012em; }
+.sec-head p { max-width: 42ch; color: var(--ink-2); }
+@media (min-width: 900px) {
+  .sec-head { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; }
+  .sec-head p { padding-bottom: .5em; }
+}
+
+/* ---------- Case studies --------------------------------------------------- */
+.case { padding-block: clamp(40px, 6vw, 72px); border-top: 1px solid var(--rule); }
+.case:first-of-type { padding-top: 0; border-top: 0; }
+
+.case-meta { display: flex; flex-wrap: wrap; gap: 2px 14px; }
+.case-no { color: var(--accent); font-variant-numeric: tabular-nums; }
+.case-title { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
+.case-title img { flex: none; width: clamp(48px, 6vw, 60px); border-radius: 24%; box-shadow: 0 0 0 1px var(--edge); }
+.case-title h3 { font: 400 clamp(2.75rem, 11vw, 4.5rem)/1 var(--serif); letter-spacing: -.012em; }
+.case-deck { max-width: 22em; margin-top: 16px; font: 400 clamp(1.375rem, 2.3vw, 1.75rem)/1.22 var(--serif); }
+
+.case-points { margin-top: 22px; font-size: .96875rem; line-height: 1.5; }
+.case-points li { position: relative; padding: 11px 0 11px 24px; border-top: 1px solid var(--rule); }
+.case-points li:last-child { border-bottom: 1px solid var(--rule); }
+.case-points li::before { content: ""; position: absolute; left: 0; top: calc(11px + .75em); width: 12px; height: 1px; background: var(--accent); }
+.case-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+
+/* Screens: a swipeable row on phones, a composed grid from 640px up */
+.shots {
+  --shot-w: min(56vw, 220px);
+  display: flex; align-items: flex-start; gap: 12px; margin: 28px calc(var(--gutter) * -1) 0;
+  padding: 4px var(--gutter) 30px; overflow-x: auto; scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--gutter); scrollbar-width: none;
+}
+.shots::-webkit-scrollbar { display: none; }
+.shot { flex: none; width: var(--shot-w); scroll-snap-align: start; }
+.shot--x2 { width: calc(var(--shot-w) * 2); }
+.shot--x3 { width: calc(var(--shot-w) * 3); }
+.shot .frame { transition: transform .5s var(--ease); }
+.shot figcaption { margin-top: 10px; font-size: .8125rem; line-height: 1.4; color: var(--ink-3); }
+@media (hover: hover) {
+  .shot:hover .frame { transform: translateY(-4px); }
+}
+@media (min-width: 640px) {
+  .shots--3, .shots--1-2 {
+    display: grid; gap: clamp(12px, 2vw, 20px); margin-inline: 0; padding: 0;
+    overflow: visible; scroll-snap-type: none;
+  }
+  .shots--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .shots--1-2 { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  .shots--3 .shot, .shots--1-2 .shot { width: auto; }
+}
+@media (min-width: 960px) {
+  .case { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: clamp(40px, 5vw, 72px); align-items: start; }
+  .case .shots { margin-top: 0; }
+  .case-title { flex-direction: column; align-items: flex-start; }
+  .case-title h3 { font-size: clamp(3.25rem, 5.4vw, 4.5rem); }
+
+  /* The lead story runs full width: words on top, a wide picture row below */
+  .case--lead { grid-template-columns: minmax(0, 1fr); }
+  .case--lead .case-text {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: clamp(40px, 7vw, 104px);
+    grid-template-areas: "intro points" "links points"; grid-template-rows: auto 1fr;
+  }
+  .case--lead .case-intro { grid-area: intro; }
+  .case--lead .case-points { grid-area: points; align-self: end; margin-top: 0; }
+  .case--lead .case-links { grid-area: links; align-self: end; }
+  .case--lead .case-title { flex-direction: row; align-items: center; gap: 20px; }
+  .case--lead .case-title img { width: 72px; }
+  .case--lead .case-title h3 { font-size: clamp(4rem, 7vw, 6rem); }
+  .case--lead .shots {
+    display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr) minmax(0, 1fr); gap: 24px;
+    margin: clamp(36px, 4vw, 52px) 0 0; padding: 0; overflow: visible; scroll-snap-type: none;
+  }
+  .case--lead .shot { width: auto; }
+}
+
+/* More client work: three ruled columns */
+.more { padding-top: clamp(40px, 6vw, 72px); border-top: 1px solid var(--rule); }
+.more-head { display: grid; gap: 8px 48px; margin-bottom: clamp(20px, 3vw, 32px); }
+.more-head h3 { font: 400 clamp(2rem, 5vw, 3rem)/1.05 var(--serif); letter-spacing: -.01em; }
+.more-head p { max-width: 42ch; color: var(--ink-2); }
+.client { padding: 24px 0 18px; border-top: 1px solid var(--rule); }
+.client-head { display: flex; align-items: center; gap: 14px; }
+.client-head img, .client-mono { flex: none; width: 48px; height: 48px; border-radius: 24%; box-shadow: 0 0 0 1px var(--edge); }
+.client-mono { display: grid; place-items: center; font: 400 1.375rem/1 var(--serif); color: var(--ink-3); }
+.client h4 { font: 400 clamp(1.75rem, 3vw, 2.125rem)/1.05 var(--serif); }
+.client .label { margin-top: 18px; }
+.client-text { margin-top: 6px; color: var(--ink-2); }
+.client-links { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: 6px; }
+@media (min-width: 900px) {
+  .more-head { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; }
+  .clients { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--rule); }
+  .client { padding: 28px 32px 8px; border-top: 0; border-left: 1px solid var(--rule); }
+  .client:first-child { padding-left: 0; border-left: 0; }
+  .client:last-child { padding-right: 0; }
+}
+
+/* ---------- Live audio ----------------------------------------------------- */
+.seats {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 8px;
+  padding: clamp(24px, 4vw, 44px) clamp(12px, 3vw, 40px); border-radius: 20px; background: var(--paper-2);
+}
+.seats li { display: grid; justify-items: center; align-content: start; gap: 10px; font-size: .75rem; line-height: 1.3; text-align: center; color: var(--ink-2); }
+.seat {
+  width: clamp(56px, 15vw, 72px); height: auto; aspect-ratio: 1; overflow: visible;
+  fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+}
+.seat--quiet { stroke: var(--ink-3); }
+.seat .ring, .seat .pulse, .seat .glyph-accent { stroke: var(--accent); }
+.seat .pulse { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.seat .dot { fill: var(--accent); stroke: none; }
+.seat .chip { fill: var(--paper-2); }
+.seat .glyph-on-accent { stroke: var(--on-accent); }
+.room figcaption { margin-top: 12px; font-size: .8125rem; color: var(--ink-3); }
+@media (min-width: 900px) {
+  .seats { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+}
+
+.audio-cols { display: grid; margin-top: clamp(28px, 4vw, 48px); }
+.audio-col { padding: 24px 0 28px; border-top: 1px solid var(--rule); }
+.audio-col h3 { margin-top: 10px; font: 400 clamp(2.25rem, 4.4vw, 3rem)/1.05 var(--serif); }
+.audio-col h3.pkg { font: 500 clamp(1.25rem, 5.4vw, 1.75rem)/1.3 var(--mono); letter-spacing: -.02em; overflow-wrap: anywhere; }
+.audio-col h3.pkg code { font-size: 1em; }
+.audio-text { max-width: 36em; margin-top: 12px; color: var(--ink-2); }
+.stat { display: flex; align-items: baseline; gap: 14px; margin-top: 20px; }
+.stat b { flex: none; font: 400 clamp(2.75rem, 5vw, 3.75rem)/1 var(--serif); }
+.stat span { max-width: 22ch; font-size: .875rem; line-height: 1.45; color: var(--ink-2); }
+.audio-col .link { margin-top: 8px; }
+@media (min-width: 900px) {
+  .audio-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--rule); }
+  .audio-col { padding: 32px 48px 0 0; border-top: 0; }
+  .audio-col + .audio-col { padding: 32px 0 0 48px; border-left: 1px solid var(--rule); }
+}
+
+/* ---------- Experience ----------------------------------------------------- */
+.jobs { border-bottom: 1px solid var(--rule); }
+.job { display: grid; gap: 4px 32px; padding: 22px 0 24px; border-top: 1px solid var(--rule); }
+.job-when { font-size: .875rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.job--now .job-when::before {
+  content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 9px; border-radius: 50%;
+  background: var(--accent); vertical-align: .08em;
+}
+.job h3 { font: 400 clamp(1.625rem, 2.7vw, 2rem)/1.1 var(--serif); }
+.job-kind { margin-top: 4px; font-size: .875rem; color: var(--ink-3); }
+.job-what { max-width: 40em; margin-top: 6px; color: var(--ink-2); }
+@media (min-width: 900px) {
+  .job { grid-template-columns: 12rem minmax(0, 1fr) minmax(0, 1.2fr); align-items: baseline; padding: 26px 0 28px; }
+  .job-what { margin-top: 0; }
+}
+
+/* ---------- Skills --------------------------------------------------------- */
+.skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; }
+.skill { padding-top: 14px; border-top: 1px solid var(--rule); }
+.skill ul { margin-top: 10px; font-size: .96875rem; line-height: 1.75; }
+@media (min-width: 900px) {
+  .skills { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 40px; }
+}
+
+/* ---------- Education ------------------------------------------------------ */
+.edu { display: grid; gap: 36px; }
+.edu-col { padding-top: 14px; border-top: 1px solid var(--rule); }
+.edu-col h3.degree { margin-top: 10px; font: 400 clamp(1.75rem, 3vw, 2.125rem)/1.1 var(--serif); }
+.edu-col p { margin-top: 8px; color: var(--ink-2); }
+.edu-col .link { margin-top: 2px; }
+.langs { margin-top: 10px; }
+.langs li { padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.langs b { display: block; font-weight: 600; }
+.langs span { font-size: .875rem; color: var(--ink-3); }
+.certs { margin-top: 4px; }
+.certs li { border-bottom: 1px solid var(--rule); }
+.certs a, .certs .cert-plain {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  min-height: 52px; padding: 8px 0; font-size: .96875rem; line-height: 1.35; text-decoration: none;
+}
+.certs small { display: block; margin-top: 2px; font-size: .8125rem; color: var(--ink-3); }
+.certs a { transition: color .2s; }
+.certs a:active { color: var(--accent); }
+@media (hover: hover) {
+  .certs a:hover { color: var(--accent); }
+  .certs a:hover .i-ext { transform: translate(2px, -2px); }
+}
+@media (min-width: 900px) {
+  .edu { grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr); gap: 48px; }
+}
+
+/* ---------- Contact and footer --------------------------------------------- */
+.contact { margin-top: clamp(64px, 9vw, 128px); padding-block: clamp(56px, 8vw, 104px) clamp(40px, 6vw, 72px); }
+.contact-grid { display: grid; gap: 40px 64px; }
+.contact h2 { margin-top: 12px; font: 400 clamp(3rem, 13vw, 6.5rem)/.98 var(--serif); letter-spacing: -.018em; }
+.contact-text { max-width: 30em; margin-top: 16px; color: var(--ink-2); }
+.contact-mail { container-type: inline-size; margin-top: clamp(20px, 3vw, 32px); }
+.contact-mail a {
+  position: relative; display: inline-flex; align-items: center; min-height: 44px;
+  font: 500 clamp(1.15rem, 5.4vw, 2.5rem)/1.2 var(--sans); letter-spacing: -.03em; text-decoration: none;
+}
+@supports (font-size: 1cqi) {
+  .contact-mail a { font-size: clamp(1.1rem, 6.2cqi, 2.5rem); }
+}
+.contact-mail a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: max(1px, .03em);
+  background: var(--accent); transform-origin: 0 50%; transition: transform .5s var(--ease);
+}
+.contact-mail a:active { color: var(--accent); }
+@media (hover: hover) {
+  .contact-mail a::after { transform: scaleX(0); }
+  .contact-mail a:hover::after { transform: scaleX(1); }
+  .contact-mail a { box-shadow: inset 0 -1px 0 var(--rule); }
+}
+.contact-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.copy-status { min-height: 1.5em; margin-top: 12px; font-size: .875rem; color: var(--ink-2); }
+
+.contact-list { align-self: end; border-bottom: 1px solid var(--rule); }
+.contact-list li { border-top: 1px solid var(--rule); }
+.contact-list a {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 60px; text-decoration: none; transition: color .2s;
+}
+.contact-list .value { display: inline-flex; align-items: center; gap: 8px; text-align: right; }
+.contact-list a:active { color: var(--accent); }
+@media (hover: hover) {
+  .contact-list a:hover { color: var(--accent); }
+  .contact-list a:hover .i-ext { transform: translate(2px, -2px); }
+}
+@media (min-width: 900px) {
+  .contact-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+}
+
+.site-footer { padding-block: 0 28px; }
+.footer-row {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px;
+  padding-top: 20px; padding-right: 56px; border-top: 1px solid var(--rule);
+  font-size: .875rem; color: var(--ink-3);
+}
+
+/* ---------- Side index (wide screens) and back to top ---------------------- */
+.rail { display: none; }
+@media (min-width: 1400px) {
+  .js .rail {
+    display: block; position: fixed; left: 28px; top: 50%; z-index: 30; transform: translateY(-50%);
+    color: #fff; mix-blend-mode: difference; /* stays readable over paper and over the ink band */
+  }
+}
+.rail-count { display: flex; align-items: baseline; gap: 6px; margin-bottom: 12px; font-size: .6875rem; letter-spacing: .06em; font-variant-numeric: tabular-nums; }
+.rail-count b { font: 400 1.625rem/1 var(--serif); letter-spacing: 0; }
+.rail a { display: flex; align-items: center; gap: 10px; height: 24px; font-size: .75rem; text-decoration: none; opacity: .45; transition: opacity .3s; }
+.rail i { display: block; width: 28px; height: 1px; background: currentColor; transform: scaleX(.43); transform-origin: 0 50%; transition: transform .45s var(--ease); }
+.rail a span { opacity: 0; transform: translateX(-4px); transition: opacity .3s, transform .3s var(--ease); }
+.rail a.is-current { opacity: 1; }
+.rail a.is-current i { transform: scaleX(1); }
+.rail a.is-current span { opacity: 1; transform: none; }
+@media (hover: hover) {
+  .rail:hover a span { opacity: 1; transform: none; }
+  .rail a:hover { opacity: 1; }
+  .rail a:hover i { transform: scaleX(1); }
+}
+
+.to-top {
+  position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 40;
+  display: grid; place-items: center; width: 44px; height: 44px;
+  border: 1px solid var(--rule); border-radius: 50%; background: var(--paper); color: var(--ink);
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .4);
+  transition: opacity .3s var(--ease), transform .3s var(--ease), visibility 0s, background-color .2s, color .2s, border-color .2s;
+}
+.js .to-top:not(.is-shown) { opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .25s, transform .25s, visibility 0s .25s; }
+.to-top:active { transform: scale(.94); }
+@media (hover: hover) {
+  .to-top:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .to-top:hover .i { transform: translateY(-2px); }
+}
+
+/* ---------- Motion ---------------------------------------------------------
+   Everything below only runs when scripting is on (html.js) and the visitor
+   has not asked for reduced motion. Without either, the page is simply there.
+   --------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  /* Reveal once on scroll: the script adds .is-in and never removes it */
+  .js .reveal,
+  .js .reveal-group > * {
+    opacity: 0; transform: translateY(16px);
+    transition: opacity .6s var(--ease) var(--d, 0ms), transform .6s var(--ease) var(--d, 0ms);
+  }
+  .js .reveal.is-in,
+  .js .reveal-group.is-in > * { opacity: 1; transform: none; }
+  .js .reveal-group > :nth-child(2) { --d: 70ms; }
+  .js .reveal-group > :nth-child(3) { --d: 140ms; }
+  .js .reveal-group > :nth-child(4) { --d: 210ms; }
+  .js .reveal-group > :nth-child(5) { --d: 280ms; }
+  .js .reveal-group > :nth-child(n+6) { --d: 350ms; }
+
+  /* Screens ease out of a slight zoom inside their frames */
+  .js .reveal-group .frame img { transform: scale(1.06); transition: transform .7s var(--ease) var(--d, 0ms); }
+  .js .reveal-group.is-in .frame img { transform: none; }
+
+  /* First screen: headline lines rise, the accent rule draws, screens settle */
+  .js .hero h1 .line { overflow: hidden; padding: .06em .1em .24em .05em; margin: -.06em -.1em -.24em -.05em; }
+  .js .hero h1 .line > span { animation: rise .7s var(--ease) both; }
+  .js .hero h1 .line:nth-child(1) > span { animation-delay: 60ms; }
+  .js .hero h1 .line:nth-child(2) > span { animation-delay: 140ms; }
+  .js .hero h1 .line:nth-child(3) > span { animation-delay: 220ms; }
+  .js .hero h1 em::after { animation: draw .7s var(--ease) .75s both; }
+  .js .hero .kicker { animation: fade-up .6s var(--ease) both; }
+  .js .hero-side > * { animation: fade-up .6s var(--ease) both; }
+  .js .hero-side > :nth-child(1) { animation-delay: 300ms; }
+  .js .hero-side > :nth-child(2) { animation-delay: 370ms; }
+  .js .hero-side > :nth-child(3) { animation-delay: 440ms; }
+  .js .plates .plate { animation: settle .7s var(--ease) both; }
+  .js .plates .frame img { animation: unzoom .7s var(--ease) both; }
+  .js .plates li:nth-child(1) .plate, .js .plates li:nth-child(1) img { animation-delay: 360ms; }
+  .js .plates li:nth-child(2) .plate, .js .plates li:nth-child(2) img { animation-delay: 430ms; }
+  .js .plates li:nth-child(3) .plate, .js .plates li:nth-child(3) img { animation-delay: 500ms; }
+  .js .plates li:nth-child(4) .plate, .js .plates li:nth-child(4) img { animation-delay: 570ms; }
+  .js .plates li:nth-child(5) .plate, .js .plates li:nth-child(5) img { animation-delay: 640ms; }
+
+  /* Speaking seats ring three times when the diagram comes into view */
+  .js .room.is-in .pulse { animation: pulse 1.6s var(--ease) .5s 3 forwards; }
+
+  /* Decoration only: the screens drift apart a little as the first screen scrolls away */
+  @supports (animation-timeline: scroll()) {
+    @media (min-width: 700px) {
+      .plates li { animation: drift linear both; animation-timeline: scroll(root block); animation-range: 0px 900px; }
+      .plates li:nth-child(1) { --drift: -10px; }
+      .plates li:nth-child(2) { --drift: -42px; }
+      .plates li:nth-child(3) { --drift: -22px; }
+      .plates li:nth-child(4) { --drift: -52px; }
+      .plates li:nth-child(5) { --drift: -30px; }
+    }
+  }
+}
+@keyframes rise { from { transform: translateY(108%); } to { transform: none; } }
+@keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes settle { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes unzoom { from { transform: scale(1.08); } to { transform: none; } }
+@keyframes pulse { from { opacity: .75; transform: scale(.92); } to { opacity: 0; transform: scale(1.2); } }
+@keyframes drift { to { translate: 0 var(--drift, 0px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+@media print {
+  .site-header, .rail, .to-top, .skip { display: none !important; }
+  .js .reveal, .js .reveal-group > *, .js .reveal-group .frame img { opacity: 1 !important; transform: none !important; }
+}
+</style>
+<link rel="stylesheet" href="switcher.css">
+<script>if (location.hash) document.documentElement.style.scrollBehavior = 'auto';</script>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Icons and the audio-room seat shapes, referenced with <use> further down -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-ext" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.75 4.5h5.75v5.75"/></symbol>
+  <symbol id="i-down" viewBox="0 0 16 16"><path d="M8 2.75v10.5M3.75 9L8 13.25 12.25 9"/></symbol>
+  <symbol id="i-up" viewBox="0 0 16 16"><path d="M8 13.25V2.75M3.75 7L8 2.75 12.25 7"/></symbol>
+  <symbol id="i-file" viewBox="0 0 16 16"><path d="M8 2.5v7.75M4.75 7.25L8 10.5l3.25-3.25M3 13.25h10"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5V4A1.5 1.5 0 0 0 9 2.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5"/></symbol>
+  <symbol id="seat-person" viewBox="0 0 72 72"><circle cx="36" cy="36" r="26.25"/><circle cx="36" cy="30" r="7"/><path d="M22.5 54a14.5 12.5 0 0 1 27 0"/></symbol>
+  <symbol id="seat-open" viewBox="0 0 72 72"><circle cx="36" cy="36" r="26.25" stroke-dasharray="3.2 4.3"/><path d="M36 28.5v15M28.5 36h15"/></symbol>
+</svg>
+
+<header class="site-header" id="site-header">
+  <span class="progress" id="progress" aria-hidden="true"></span>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Hazem Mahmoud, back to the top">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+        <rect class="mark-bg" width="64" height="64" rx="14"/>
+        <path class="mark-fg" d="M11.5 15h5v10.75h8V15h5v26h-5V30.25h-8V41h-5z"/>
+        <path class="mark-fg" d="M32.5 41V15h5.1l4.9 11.2L47.4 15h5.1v26h-5V24.6l-3.3 7.9h-3.4l-3.3-7.9V41z"/>
+        <rect class="mark-ac" x="11.5" y="46" width="41" height="3.5"/>
+      </svg>
+      <span class="brand-name">Hazem Mahmoud</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Sections">
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#audio">Live audio</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--solid btn--sm" href="Hazem-Mahmoud-Flutter-Developer-CV.pdf" download aria-label="Download CV (PDF)">
+      <svg class="i i-file" aria-hidden="true"><use href="#i-file"/></svg><span><span class="cv-long">Download </span>CV</span>
+    </a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- Slim index in the left margin on wide screens; the header links do the same job for keyboards and screen readers -->
+<div class="rail" id="rail" aria-hidden="true">
+  <p class="rail-count"><b id="rail-now">01</b><span>/ 07</span></p>
+  <ol>
+    <li><a href="#top" tabindex="-1" class="is-current"><i></i><span>Intro</span></a></li>
+    <li><a href="#work" tabindex="-1"><i></i><span>Work</span></a></li>
+    <li><a href="#audio" tabindex="-1"><i></i><span>Live audio</span></a></li>
+    <li><a href="#experience" tabindex="-1"><i></i><span>Experience</span></a></li>
+    <li><a href="#skills" tabindex="-1"><i></i><span>Skills</span></a></li>
+    <li><a href="#education" tabindex="-1"><i></i><span>Education</span></a></li>
+    <li><a href="#contact" tabindex="-1"><i></i><span>Contact</span></a></li>
+  </ol>
+</div>
+
+<main id="main">
+
+  <!-- ====================== Intro ====================== -->
+  <section class="hero" id="top" data-section aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-top">
+        <div class="hero-title">
+          <p class="kicker label"><span>Based in Egypt</span><span>2+ years of experience</span></p>
+          <h1 id="hero-title">
+            <span class="line"><span>Hazem Mahmoud.</span></span>
+            <span class="line"><span>Flutter developer.</span></span>
+            <span class="line"><span><em>Seven apps live.</em></span></span>
+          </h1>
+        </div>
+        <div class="hero-side">
+          <p class="lede">I build Android and iOS apps with Flutter: EV charging, e-commerce, healthcare, booking and live audio. Seven of them are live on Google Play and the App Store.</p>
+          <div class="hero-actions">
+            <a class="btn btn--solid" href="#work">See my work <svg class="i i-down" aria-hidden="true"><use href="#i-down"/></svg></a>
+            <a class="btn" href="Hazem-Mahmoud-Flutter-Developer-CV.pdf" download><svg class="i i-file" aria-hidden="true"><use href="#i-file"/></svg> Download CV</a>
+          </div>
+          <div class="hero-apps">
+            <p class="label" id="apps-label">Live on Google Play and the App Store</p>
+            <ul class="app-icons" aria-labelledby="apps-label">
+              <li><img src="img/ev_icon.jpg" width="192" height="192" alt="EV Cozmo app icon"></li>
+              <li><img src="img/hne_icon.jpg" width="192" height="192" alt="HNE Futures app icon"></li>
+              <li><img src="img/style_icon.jpg" width="192" height="192" alt="Stylist app icon"></li>
+              <li><img src="img/afiti_icon.jpg" width="192" height="192" alt="Afiti app icon"></li>
+              <li><img src="img/rashed_icon.jpg" width="192" height="192" alt="Rashed app icon"></li>
+              <li><img src="img/sahm_icon.jpg" width="192" height="192" alt="Sahm Araby app icon"></li>
+              <li><img src="img/omar_icon.jpg" width="192" height="192" alt="Dr Omar Kamel app icon"></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <ul class="plates" aria-label="Selected apps">
+        <li><a class="plate" href="#ev-cozmo">
+          <span class="frame"><img src="img/ev_3.jpg" width="460" height="999" alt="EV Cozmo marketplace screen" fetchpriority="high"></span>
+          <span class="plate-cap"><span class="plate-no">01</span><span class="plate-name">EV Cozmo</span><span class="plate-kind">EV companion</span></span>
+        </a></li>
+        <li><a class="plate" href="#hne-futures">
+          <span class="frame"><img src="img/hne_6.jpg" width="450" height="1000" alt="HNE Futures map of charging stations"></span>
+          <span class="plate-cap"><span class="plate-no">02</span><span class="plate-name">HNE Futures</span><span class="plate-kind">EV charging</span></span>
+        </a></li>
+        <li><a class="plate" href="#stylist">
+          <span class="frame"><img src="img/style_0.jpg" width="460" height="996" alt="Stylist bookings screen"></span>
+          <span class="plate-cap"><span class="plate-no">03</span><span class="plate-name">Stylist</span><span class="plate-kind">Booking</span></span>
+        </a></li>
+        <li><a class="plate" href="#afiti">
+          <span class="frame"><img src="img/afiti_1.jpg" width="460" height="995" alt="Afiti health services screen"></span>
+          <span class="plate-cap"><span class="plate-no">04</span><span class="plate-name">Afiti</span><span class="plate-kind">Healthcare</span></span>
+        </a></li>
+        <li><a class="plate" href="#rashed">
+          <span class="frame"><img src="img/rashed_0.jpg" width="460" height="818" alt="Rashed home screen with specializations"></span>
+          <span class="plate-cap"><span class="plate-no">05</span><span class="plate-name">Rashed</span><span class="plate-kind">Services marketplace</span></span>
+        </a></li>
+      </ul>
+
+      <ul class="proof reveal-group" aria-label="In numbers">
+        <li><b>7</b><span>apps live on Google Play and the App Store</span></li>
+        <li><b>40%</b><span>faster loading on Sahm Araby</span></li>
+        <li><b>95%</b><span>faster book loading on Dr Omar Kamel</span></li>
+        <li><b>16</b><span>feature modules in Eagle</span></li>
+        <li><b>5,400+</b><span>downloads of utd_audio_room_kit in the last 30 days (pub.dev, December 2026)</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ====================== Work ====================== -->
+  <section class="section" id="work" data-section aria-labelledby="work-title">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <h2 id="work-title">Selected work</h2>
+        <p>Five apps that are live on the stores today, shown with their store screens.</p>
+      </header>
+
+      <!-- 01 EV Cozmo (lead story) -->
+      <article class="case case--lead" id="ev-cozmo" aria-labelledby="ev-cozmo-title">
+        <div class="case-text">
+          <div class="case-intro reveal">
+            <p class="case-meta label"><span class="case-no">01 / 05</span><span>Built at HNE Futures, full time</span></p>
+            <div class="case-title">
+              <img src="img/ev_icon.jpg" width="192" height="192" alt="" loading="lazy" decoding="async">
+              <h3 id="ev-cozmo-title">EV Cozmo</h3>
+            </div>
+            <p class="case-deck">A companion app for electric car owners, from finding a charger to buying the car.</p>
+          </div>
+          <ul class="case-points reveal-group">
+            <li>Interactive map of charging stations</li>
+            <li>Route planner that predicts battery % at every stop</li>
+            <li>AI-backed comparison, station and search results</li>
+            <li>Marketplace for EVs, chargers, accessories and micro-mobility, with rewards</li>
+          </ul>
+          <div class="case-links reveal">
+            <a class="btn" href="https://play.google.com/store/apps/details?id=com.evcozmo.app" aria-label="EV Cozmo on Google Play">Google Play <svg class="i i-ext" aria-hidden="true"><use href="#i-ext"/></svg></a>
+            <a class="btn" href="https://apps.apple.com/us/app/ev-cozmo/id6504797651" aria-label="EV Cozmo on the App Store">App Store <svg class="i i-ext" aria-hidden="true"><use href="#i-ext"/></svg></a>
+          </div>
+        </div>
+        <div class="shots reveal-group">
+          <figure class="shot shot--x3">
+            <div class="frame frame--join">
+              <img src="img/ev_0.jpg" width="460" height="999" alt="EV Cozmo home screen with EV maps and the marketplace" loading="lazy" decoding="async">
+              <img src="img/ev_1.jpg" width="460" height="999" alt="EV Cozmo store title card: explore, charge, buy and sell" loading="lazy" decoding="async">
+              <img src="img/ev_2.jpg" width="460" height="999" alt="EV Cozmo map of charging stations" loading="lazy" decoding="async">
+            </div>
+            <figcaption>Home screen, title card and charging map</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="frame"><img src="img/ev_4.jpg" width="460" height="999" alt="EV Cozmo route planner screen" loading="lazy" decoding="async"></div>
+            <figcaption>Route planner</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="frame"><img src="img/ev_3.jpg" width="460" height="999" alt="EV Cozmo marketplace screen with car listings" loading="lazy" decoding="async"></div>
+            <figcaption>Marketplace</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- 02 HNE Futures -->
+      <article class="case" id="hne-futures" aria-labelledby="hne-futures-title">
+        <div class="case-text">
+          <div class="case-intro reveal">
+            <p class="case-meta label"><span class="case-no">02 / 05</span><span>Built at HNE Futures, full time</span></p>
+            <div class="case-title">
+              <img src="img/hne_icon.jpg" width="192" height="192" alt="" loading="lazy" decoding="async">
+              <h3 id="hne-futures-title">HNE Futures</h3>
+            </div>
+            <p class="case-deck">The charging app for HNE’s own EV chargers.</p>
+          </div>
+          <ul class="case-points reveal-group">
+            <li>Find chargers nearby and along the way</li>
+            <li>Scan a charger’s QR code to start a session</li>
+            <li>Control and follow the charging session live</li>
+          </ul>
+          <div class="case-links reveal">
+            <a class="btn" href="https://play.google.com/store/apps/details?id=app.hnefutures.com" aria-label="HNE Futures on Google Play">Google Play <svg class="i i-ext" aria-hidden="true"><use href="#i-ext"/></svg></a>
+          </div>
+        </div>
+        <div class="shots shots--3 reveal-group">
+          <figure class="shot">
+            <div class="frame frame--device"><img src="img/hne_6.jpg" width="450" height="1000" alt="HNE Futures map of charging stations" loading="lazy" decoding="async"></div>
+            <figcaption>Charger map</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="frame frame--device"><img src="img/hne_0.jpg" width="450" height="1000" alt="HNE Futures scan-for-charging screen with a QR code" loading="lazy" decoding="async"></div>
+            <figcaption>Scan to start</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="frame frame--device"><img src="img/hne_3.jpg" width="450" height="1000" alt="HNE Futures charging session screen, session in progress" loading="lazy" decoding="async"></div>
+            <figcaption>Charging session</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- 03 Stylist -->
+      <article class="case" id="stylist" aria-labelledby="stylist-title">
+        <div class="case-text">
+          <div class="case-intro reveal">
+            <p class="case-meta label"><span class="case-no">03 / 05</span><span>Service provider app</span></p>
+            <div class="case-title">
+              <img src="img/style_icon.jpg" width="192" height="192" alt="" loading="lazy" decoding="async">
+              <h3 id="stylist-title">Stylist</h3>
+            </div>
+            <p class="case-deck">Service management and booking for salons and home-service providers.</p>
+          </div>
+          <ul class="case-points reveal-group">
+            <li>Dashboard stats and segmented booking tabs</li>
+            <li>Booking cards with date, time, client, location and actions</li>
+            <li>Riverpod, Freezed, Dio, gRPC and real-time updates in Clean Architecture</li>
+          </ul>
+          <div class="case-links reveal">
+            <a class="btn" href="https://play.google.com/store/apps/details?id=com.nasmatelafia.style" aria-label="Stylist on Google Play">Google Play <svg class="i i-ext" aria-hidden="true"><use href="#i-ext"/></svg></a>
+            <a class="btn" href="https://apps.apple.com/us/app/id6766327981" aria-label="Stylist on the App Store">App Store <svg class="i i-ext" aria-hidden="true"><use href="#i-ext"/></svg></a>
+          </div>
+        </div>
+        <div class="shots shots--3 reveal-group">
+          <figure class="shot">
+            <div class="frame"><img src="img/style_0.jpg" width="460" height="996" alt="Stylist bookings screen with tabs by booking status" loading="lazy" decoding="async"></div>
+            <figcaption>Bookings by status</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="frame"><img src="img/style_1.jpg" width="460" height="996" alt="Stylist onboarding screen about booking an appointment" loading="lazy" decoding="async"></div>
+            <figcaption>Onboarding</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="frame"><img src="img/style_2.jpg" width="460" height="996" alt="Stylist language selection screen: Arabic, English and Turkish" loading="lazy" decoding="async"></div>
+            <figcaption>Language selection</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- 04 Afiti -->
+      <article class="case" id="afiti" aria-labelledby="afiti-title">
+        <div class="case-text">
+          <div class="case-intro reveal">
+            <p class="case-meta label"><span class="case-no">04 / 05</span><span>Healthcare and pharmacy</span></p>
+            <div class="case-title">
+              <img src="img/afiti_icon.jpg" width="192" height="192" alt="" loading="lazy" decoding="async">
+              <h3 id="afiti-title">Afiti</h3>
+            </div>
+            <p class="case-deck">Medical services, product ads and medicine management in one app.</p>
+          </div>
+          <ul class="case-points reveal-group">
+            <li>Add and edit ads with image upload and status control</li>
+            <li>Medicine management</li>
+            <li>In-app promotions and services</li>
+          </ul>
+          <div class="case-links reveal">
+            <a class="btn" href="https://play.google.com/store/apps/details?id=com.health.altromeda" aria-label="Afiti on Google Play">Google Play <svg class="i i-ext" aria-hidden="true"><use href="#i-ext"/></svg></a>
+            <a class="btn" href="https://apps.apple.com/us/app/id6762403310" aria-label="Afiti on the App Store">App Store <svg class="i i-ext" aria-hidden="true"><use href="#i-ext"/></svg></a>
+          </div>
+        </div>
+        <div class="shots shots--3 reveal-group">
+          <figure class="shot">
+            <div class="frame"><img src="img/afiti_2.jpg" width="460" height="995" alt="Afiti home screen with departments and recommended doctors" loading="lazy" decoding="async"></div>
+            <figcaption>Home</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="frame"><img src="img/afiti_1.jpg" width="460" height="995" alt="Afiti health services screen: doctor, lab, hospital and pharmacy" loading="lazy" decoding="async"></div>
+            <figcaption>Health services</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="frame"><img src="img/afiti_4.jpg" width="460" height="995" alt="Afiti pharmacy page with its ads tab" loading="lazy" decoding="async"></div>
+            <figcaption>Pharmacy page and ads</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- 05 Rashed -->
+      <article class="case" id="rashed" aria-labelledby="rashed-title">
+        <div class="case-text">
+          <div class="case-intro reveal">
+            <p class="case-meta label"><span class="case-no">05 / 05</span><span>Services marketplace</span></p>
+            <div class="case-title">
+              <img src="img/rashed_icon.jpg" width="192" height="192" alt="" loading="lazy" decoding="async">
+              <h3 id="rashed-title">Rashed</h3>
+            </div>
+            <p class="case-deck">Connects artisans and technicians with customers in their area.</p>
+          </div>
+          <ul class="case-points reveal-group">
+            <li>Customers find a technician by specialty</li>
+            <li>Technicians get more work close to home</li>
+          </ul>
+          <div class="case-links reveal">
+            <a class="btn" href="https://play.google.com/store/apps/details?id=com.rashed.altromeda" aria-label="Rashed on Google Play">Google Play <svg class="i i-ext" aria-hidden="true"><use href="#i-ext"/></svg></a>
+          </div>
+        </div>
+        <div class="shots shots--1-2 reveal-group">
+          <figure class="shot">
+            <div class="frame"><img src="img/rashed_0.jpg" width="460" height="818" alt="Rashed home screen with specializations and services" loading="lazy" decoding="async"></div>
+            <figcaption>Home and specializations</figcaption>
+          </figure>
+          <figure class="shot shot--x2">
+            <div class="frame frame--join">
+              <img src="img/rashed_1.jpg" width="460" height="818" alt="Rashed service center page with its products" loading="lazy" decoding="async">
+              <img src="img/rashed_2.jpg" width="460" height="818" alt="Rashed service center page with its services" loading="lazy" decoding="async">
+            </div>
+            <figcaption>Service center: products and services</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- More client work -->
+      <div class="more">
+        <header class="more-head reveal">
+          <h3>More client work</h3>
+          <p>Two more of the seven live apps, and a ride-booking app.</p>
+        </header>
+        <ul class="clients reveal-group">
+          <li class="client">
+            <div class="client-head">
+              <img src="img/sahm_icon.jpg" width="192" height="192" alt="" loading="lazy" decoding="async">
+              <h4>Sahm Araby</h4>
+            </div>
+            <p class="label">Tech4Life, part time</p>
+            <p class="client-text">E-commerce for locally made products. Built new screens, integrated APIs and Google Maps with Cubit, and made loading 40% faster.</p>
+            <p class="client-links">
+              <a class="link" href="https://play.google.com/store/apps/details?id=com.newSahmaraby.app" aria-label="Sahm Araby on Google Play">Google Play <svg class="i i-ext" aria-hidden="true"><use href="#i-ext"/></svg></a>
+              <a class="link" href="https://apps.apple.com/us/app/id6755391700" aria-label="Sahm Araby on the App Store">App Store <svg class="i i-ext" aria-hidden="true"><use href="#i-ext"/></svg></a>
+            </p>
+          </li>
+          <li class="client">
+            <div class="client-head">
+              <img src="img/omar_icon.jpg" width="192" height="192" alt="" loading="lazy" decoding="async">
+              <h4>Dr Omar Kamel</h4>
+            </div>
+            <p class="label">Tech4Life, part time</p>
+            <p class="client-text">A library of religious books and audio. Improved audio playback, fixed overlapping sound and made book loading 95% faster.</p>
+            <p class="client-links">
+              <a class="link" href="https://play.google.com/store/apps/details?id=com.okamel.doctoromar" aria-label="Dr Omar Kamel on Google Play">Google Play <svg class="i i-ext" aria-hidden="true"><use href="#i-ext"/></svg></a>
+            </p>
+          </li>
+          <li class="client">
+            <div class="client-head">
+              <span class="client-mono" aria-hidden="true">RT</span>
+              <h4>Rateel Taxi</h4>
+            </div>
+            <p class="label">Code Craft, part time, remote</p>
+            <p class="client-text">Ride booking for the Iraqi market, with GPS tracking, payments and driver verification.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== Live audio ====================== -->
+  <section class="section" id="audio" data-section aria-labelledby="audio-title">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <h2 id="audio-title">Live audio</h2>
+        <p>My current work at UTD Software Company, since April 2026.</p>
+      </header>
+
+      <figure class="room reveal">
+        <ul class="seats" aria-hidden="true">
+          <li>
+            <svg class="seat" viewBox="0 0 72 72"><circle class="pulse" cx="36" cy="36" r="31"/><circle class="ring" cx="36" cy="36" r="31"/><use href="#seat-person"/><circle class="dot" cx="57" cy="57" r="9.5"/><path class="glyph-on-accent" d="M53 54.5v5M57 52.5v9M61 54.5v5"/></svg>
+            Speaking
+          </li>
+          <li>
+            <svg class="seat" viewBox="0 0 72 72"><circle class="pulse" cx="36" cy="36" r="31"/><circle class="ring" cx="36" cy="36" r="31"/><use href="#seat-person"/><circle class="dot" cx="57" cy="57" r="9.5"/><path class="glyph-on-accent" d="M53 55v4M57 53.5v7M61 55.5v3"/></svg>
+            Speaking
+          </li>
+          <li>
+            <svg class="seat seat--quiet" viewBox="0 0 72 72"><use href="#seat-person"/><circle class="chip" cx="57" cy="57" r="9.5"/><rect x="55" y="51.5" width="4" height="7" rx="2"/><path d="M53 57a4 4 0 0 0 8 0M57 61v1.5M51.5 51.5l11 11"/></svg>
+            Muted
+          </li>
+          <li>
+            <svg class="seat seat--quiet" viewBox="0 0 72 72"><use href="#seat-person"/><circle class="chip" cx="57" cy="57" r="9.5"/><rect x="55" y="51.5" width="4" height="7" rx="2"/><path d="M53 57a4 4 0 0 0 8 0M57 61v1.5M51.5 51.5l11 11"/></svg>
+            Muted
+          </li>
+          <li>
+            <svg class="seat" viewBox="0 0 72 72"><use href="#seat-person"/><circle class="chip glyph-accent" cx="57" cy="57" r="9.5"/><path class="glyph-accent" d="M57 61.5v-9M53.25 56L57 52.25 60.75 56"/></svg>
+            Asks to speak
+          </li>
+          <li><svg class="seat seat--quiet" viewBox="0 0 72 72"><use href="#seat-open"/></svg>Open</li>
+          <li><svg class="seat seat--quiet" viewBox="0 0 72 72"><use href="#seat-open"/></svg>Open</li>
+          <li><svg class="seat seat--quiet" viewBox="0 0 72 72"><use href="#seat-open"/></svg>Open</li>
+        </ul>
+        <figcaption>Illustration: an audio room with two people speaking, two muted, one request to speak and three open seats.</figcaption>
+      </figure>
+
+      <div class="audio-cols reveal-group">
+        <article class="audio-col">
+          <p class="label">Flutter package on pub.dev</p>
+          <h3 class="pkg"><code>utd_audio_room_kit</code></h3>
+          <p class="audio-text">A Flutter package that adds live audio rooms to an app: WebRTC streaming, seat and mic management, speak requests, reconnection and Picture-in-Picture.</p>
+          <p class="stat"><b>5,400+</b><span>downloads in the last 30 days (pub.dev, December 2026)</span></p>
+          <a class="link" href="https://pub.dev/packages/utd_audio_room_kit">View on pub.dev <svg class="i i-ext" aria-hidden="true"><use href="#i-ext"/></svg></a>
+        </article>
+        <article class="audio-col">
+          <p class="label">White-label social app</p>
+          <h3>Eagle</h3>
+          <p class="audio-text">Sold to multiple clients. Live audio and video rooms with LiveKit and ZEGOCLOUD, real-time chat, reels, virtual gifts and in-app purchases, across 16 feature modules in Clean Architecture with BLoC and Firebase.</p>
+          <p class="stat"><b>16</b><span>feature modules, built on Clean Architecture, BLoC and Firebase</span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== Experience ====================== -->
+  <section class="section" id="experience" data-section aria-labelledby="experience-title">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <h2 id="experience-title">Experience</h2>
+        <p>Flutter roles since 2024, newest first.</p>
+      </header>
+      <ol class="jobs reveal-group">
+        <li class="job job--now">
+          <p class="job-when">Apr 2026 – Present</p>
+          <div>
+            <h3>UTD Software Company</h3>
+            <p class="job-kind">Flutter Developer · Full time, hybrid</p>
+          </div>
+          <p class="job-what">Develops and maintains Eagle. Published utd_audio_room_kit on pub.dev.</p>
+        </li>
+        <li class="job">
+          <p class="job-when">Oct 2024 – Apr 2026</p>
+          <div>
+            <h3>HNE Futures</h3>
+            <p class="job-kind">Flutter Developer · Full time, hybrid</p>
+          </div>
+          <p class="job-what">Built EV Cozmo and the HNE Futures charging app.</p>
+        </li>
+        <li class="job">
+          <p class="job-when">May 2024 – Nov 2024</p>
+          <div>
+            <h3>Tech4Life</h3>
+            <p class="job-kind">Flutter Developer · Part time</p>
+          </div>
+          <p class="job-what">Features and performance work on Sahm Araby and Dr Omar Kamel.</p>
+        </li>
+        <li class="job">
+          <p class="job-when">Jul 2024 – Oct 2024</p>
+          <div>
+            <h3>Code Craft</h3>
+            <p class="job-kind">Flutter Developer · Part time, remote</p>
+          </div>
+          <p class="job-what">Developed Rateel Taxi.</p>
+        </li>
+        <li class="job">
+          <p class="job-when">Apr 2024 – Oct 2024</p>
+          <div>
+            <h3>Digital Egypt Pioneers Initiative (DEPI)</h3>
+            <p class="job-kind">Mobile Application Developer · Internship, hybrid</p>
+          </div>
+          <p class="job-what">Mobile development grant from Egypt’s Ministry of Communications and Information Technology: Flutter, Provider, Cubit, SQLite and Kotlin.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ====================== Skills ====================== -->
+  <section class="section" id="skills" data-section aria-labelledby="skills-title">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <h2 id="skills-title">Skills</h2>
+        <p>What I work with, grouped the way I use it.</p>
+      </header>
+      <div class="skills reveal-group">
+        <div class="skill">
+          <h3 class="label">Core</h3>
+          <ul><li>Flutter</li><li>Dart</li><li>OOP</li><li>Data structures</li><li>Responsive UI</li></ul>
+        </div>
+        <div class="skill">
+          <h3 class="label">State and architecture</h3>
+          <ul><li>BLoC</li><li>Cubit</li><li>Riverpod</li><li>Provider</li><li>Clean Architecture</li><li>MVVM</li></ul>
+        </div>
+        <div class="skill">
+          <h3 class="label">Real time and networking</h3>
+          <ul><li>WebRTC</li><li>LiveKit</li><li>ZEGOCLOUD</li><li>gRPC</li><li>REST APIs</li><li>Dio</li><li>Http</li></ul>
+        </div>
+        <div class="skill">
+          <h3 class="label">Firebase</h3>
+          <ul><li>Authentication</li><li>Firestore</li><li>Cloud Storage</li><li>Crashlytics</li><li>Remote Config</li><li>App Distribution</li></ul>
+        </div>
+        <div class="skill">
+          <h3 class="label">Local data and native</h3>
+          <ul><li>Hive</li><li>SQLite</li><li>Shared Preferences</li><li>Kotlin</li><li>Java</li></ul>
+        </div>
+        <div class="skill">
+          <h3 class="label">Testing and delivery</h3>
+          <ul><li>bloc_test</li><li>Mockito</li><li>Codemagic</li><li>GitHub Actions</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== Education ====================== -->
+  <section class="section" id="education" data-section aria-labelledby="education-title">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <h2 id="education-title">Education</h2>
+        <p>Degree, languages and certificates.</p>
+      </header>
+      <div class="edu reveal-group">
+        <div class="edu-col">
+          <p class="label">Degree, 2018 – 2022</p>
+          <h3 class="degree">Bachelor’s degree in Computer Science</h3>
+          <p>Faculty of Science, Tanta University.</p>
+          <p>Graduation project: a native Android food ordering app in Java with Firebase.</p>
+          <a class="link" href="https://github.com/cshazem1/food_app">Project on GitHub <svg class="i i-ext" aria-hidden="true"><use href="#i-ext"/></svg></a>
+        </div>
+        <div class="edu-col">
+          <h3 class="label">Languages</h3>
+          <ul class="langs">
+            <li><b>Arabic</b><span>Native</span></li>
+            <li><b>English</b><span>Very good, spoken and written</span></li>
+          </ul>
+        </div>
+        <div class="edu-col">
+          <h3 class="label">Certificates</h3>
+          <ul class="certs">
+            <li><a href="https://drive.google.com/file/d/13ZMQXmMMBRnCeurvWoq8WPYnpRkk0PKA/view"><span>DEPI mobile development<small>MCIT grant</small></span><svg class="i i-ext" aria-hidden="true"><use href="#i-ext"/></svg></a></li>
+            <li><a href="https://www.udemy.com/certificate/UC-bee448ee-a575-418f-9205-88d2407abe3f/"><span>Flutter Advanced Course: Bloc and MVVM Pattern<small>Udemy</small></span><svg class="i i-ext" aria-hidden="true"><use href="#i-ext"/></svg></a></li>
+            <li><a href="https://www.udemy.com/certificate/UC-584dac90-47e8-4da9-b6dd-0767b7f5f027/"><span>Responsive &amp; Adaptive UI Design<small>Udemy</small></span><svg class="i i-ext" aria-hidden="true"><use href="#i-ext"/></svg></a></li>
+            <li><a href="https://www.udemy.com/certificate/UC-0a6c748c-c55d-4739-aa22-8379643424e0/"><span>Complete Flutter &amp; Dart Development<small>Udemy</small></span><svg class="i i-ext" aria-hidden="true"><use href="#i-ext"/></svg></a></li>
+            <li><span class="cert-plain">Deep Dive into Clean Architecture in Flutter</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== Contact ====================== -->
+  <section class="band contact" id="contact" data-section aria-labelledby="contact-title">
+    <div class="wrap contact-grid">
+      <div class="reveal">
+        <p class="label">Contact</p>
+        <h2 id="contact-title">Get in touch.</h2>
+        <p class="contact-text">Write or call, or take the CV with you for the full history.</p>
+        <p class="contact-mail"><a id="email" href="mailto:hazem.mahmoud.m1@gmail.com">hazem.mahmoud.m1@gmail.com</a></p>
+        <div class="contact-actions">
+          <button class="btn btn--solid" id="copy-email" type="button"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span id="copy-label">Copy email</span></button>
+          <a class="btn" href="Hazem-Mahmoud-Flutter-Developer-CV.pdf" download><svg class="i i-file" aria-hidden="true"><use href="#i-file"/></svg> Download CV</a>
+        </div>
+        <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+      </div>
+      <ul class="contact-list reveal-group">
+        <li><a href="tel:+201558368864"><span class="label">Phone</span><span class="value">+20 155 836 8864</span></a></li>
+        <li><a href="https://www.linkedin.com/in/hazem-mahmoud-mohamed-615996338/"><span class="label">LinkedIn</span><span class="value">Hazem Mahmoud Mohamed <svg class="i i-ext" aria-hidden="true"><use href="#i-ext"/></svg></span></a></li>
+        <li><a href="https://github.com/cshazem1"><span class="label">GitHub</span><span class="value">cshazem1 <svg class="i i-ext" aria-hidden="true"><use href="#i-ext"/></svg></span></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="band site-footer">
+  <div class="wrap footer-row">
+    <p>© 2026 Hazem Mahmoud</p>
+    <p>Flutter Developer, Egypt</p>
+  </div>
+</footer>
+
+<a class="to-top" id="to-top" href="#top" aria-label="Back to top"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg></a>
+
+<script>
+/* Progressive enhancement only: the page reads fine with this script switched off. */
+(function () {
+  'use strict';
+  var root = document.documentElement;
+
+  try {
+    var $ = function (sel, el) { return (el || document).querySelector(sel); };
+    var $$ = function (sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); };
+    var hasObserver = 'IntersectionObserver' in window;
+
+    /* Turns on the styles that wait for scripting: reveals, folded menu, side index */
+    root.classList.add('js');
+
+    var header = $('#site-header');
+
+    /* 1. Reveal on scroll, once. The class is added and never removed. */
+    var revealTargets = $$('.reveal, .reveal-group');
+    if (hasObserver) {
+      var revealer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-in');
+          revealer.unobserve(entry.target);
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
+      revealTargets.forEach(function (el) { revealer.observe(el); });
+    } else {
+      revealTargets.forEach(function (el) { el.classList.add('is-in'); });
+    }
+
+    /* 2. Current section: header link (aria-current), side index and its counter */
+    var navLinks = $$('.nav a');
+    var railLinks = $$('.rail a');
+    var railNow = $('#rail-now');
+    var setCurrent = function (id) {
+      navLinks.forEach(function (a) {
+        if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      });
+      railLinks.forEach(function (a, i) {
+        var on = a.getAttribute('href') === '#' + id;
+        a.classList.toggle('is-current', on);
+        if (on) railNow.textContent = (i < 9 ? '0' : '') + (i + 1);
+      });
+    };
+    if (hasObserver) {
+      var spy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) { if (entry.isIntersecting) setCurrent(entry.target.id); });
+      }, { rootMargin: '-45% 0px -55% 0px', threshold: 0 });
+      $$('[data-section]').forEach(function (section) { spy.observe(section); });
+
+      /* The name joins the mark in the header once the headline is out of view */
+      new IntersectionObserver(function (entries) {
+        header.classList.toggle('is-past-title', !entries[0].isIntersecting);
+      }, { rootMargin: '-' + header.offsetHeight + 'px 0px 0px 0px', threshold: 0 }).observe($('#hero-title'));
+    } else {
+      header.classList.add('is-past-title');
+    }
+
+    /* 3. Scroll progress, header hairline, back-to-top button (one passive listener) */
+    var progress = $('#progress');
+    var toTop = $('#to-top');
+    var queued = false;
+    var update = function () {
+      queued = false;
+      var y = window.pageYOffset || root.scrollTop || 0;
+      var max = root.scrollHeight - window.innerHeight;
+      progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, Math.max(0, y / max)) : 0) + ')';
+      header.classList.toggle('is-scrolled', y > 8);
+      toTop.classList.toggle('is-shown', y > window.innerHeight * 0.9);
+    };
+    var queue = function () {
+      if (queued) return;
+      queued = true;
+      window.requestAnimationFrame(update);
+    };
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue, { passive: true });
+    update();
+
+    /* 4. Menu on phones and tablets */
+    var menuBtn = $('#menu-btn');
+    var nav = $('#nav');
+    var setMenu = function (open) {
+      nav.classList.toggle('is-open', open);
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    };
+    var menuIsOpen = function () { return menuBtn.getAttribute('aria-expanded') === 'true'; };
+    menuBtn.addEventListener('click', function () { setMenu(!menuIsOpen()); });
+    nav.addEventListener('click', function (event) { if (event.target.closest('a')) setMenu(false); });
+    document.addEventListener('click', function (event) { if (menuIsOpen() && !event.target.closest('#site-header')) setMenu(false); });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && menuIsOpen()) { setMenu(false); menuBtn.focus(); }
+    });
+
+    /* 5. Copy email. If the browser refuses, select the address and say so. */
+    var email = $('#email');
+    var copyBtn = $('#copy-email');
+    var copyLabel = $('#copy-label');
+    var copyStatus = $('#copy-status');
+    var resetTimer;
+    var afterCopy = function (label, message) {
+      copyLabel.textContent = label;
+      copyStatus.textContent = message;
+      window.clearTimeout(resetTimer);
+      resetTimer = window.setTimeout(function () { copyLabel.textContent = 'Copy email'; copyStatus.textContent = ''; }, 6000);
+    };
+    var copyFailed = function () {
+      var range = document.createRange();
+      range.selectNodeContents(email);
+      var selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      afterCopy('Copy email', 'Copying was blocked. The address is selected: press Ctrl+C or Cmd+C.');
+    };
+    copyBtn.addEventListener('click', function () {
+      var address = email.textContent.trim();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(address).then(function () { afterCopy('Copied', 'Email address copied.'); }, copyFailed);
+      } else {
+        copyFailed();
+      }
+    });
+  } catch (error) {
+    /* If anything above fails, fall back to the plain page with everything visible. */
+    root.classList.remove('js');
+  }
+})();
+</script>
+<nav class="styles" aria-label="Site style">
+  <a href="./" style="--dot:#0b50d8">Blue</a>
+  <a href="classic.html" style="--dot:#F8F5EF" aria-current="page">Classic</a>
+  <a href="night.html" style="--dot:#8b5cf6">Night</a>
+</nav>
+<script src="switcher.js" defer></script>
+</body>
+</html>

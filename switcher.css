@@ -1,4 +1,4 @@
-/* Style switcher, shared by index.html, blue.html and night.html */
+/* Style switcher, shared by index.html, classic.html and night.html */
 @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
 .styles {
   position: fixed; z-index: 95; left: max(14px, env(safe-area-inset-left)); bottom: max(16px, env(safe-area-inset-bottom));
