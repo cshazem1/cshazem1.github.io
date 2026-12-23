@@ -1,0 +1,53 @@
+/* "When the network fails" case study, shared by index.html, blue.html and night.html.
+   Each page only sets the colours; everything else is the same. */
+.net { --c-text: var(--ink); --c-muted: var(--ink-2); --c-line: var(--rule); --c-panel: var(--paper-2); --c-screen: var(--paper); --c-accent: var(--accent); --c-on: var(--on-accent); --c-err: var(--accent); --c-radius: 16px; }
+.net--blue { --c-text: var(--text); --c-muted: var(--muted); --c-line: var(--line); --c-panel: var(--card); --c-screen: var(--bg); --c-accent: var(--brand); --c-on: #fff; --c-err: #b3261e; --c-radius: 24px; }
+.net--night { --c-text: var(--ink); --c-muted: var(--muted); --c-line: var(--line); --c-panel: var(--card); --c-screen: var(--bg); --c-accent: var(--sun); --c-on: var(--sun-ink); --c-err: #ff9a8f; --c-radius: 20px; }
+@media (prefers-color-scheme: dark) { .net--blue { --c-err: #ff9a8f; } }
+
+.net-grid { display: grid; gap: 40px clamp(32px, 6vw, 88px); }
+.net-grid > * { min-width: 0; }
+@media (min-width: 900px) { .net-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; } }
+
+/* The phone */
+.net-demo { display: grid; justify-items: center; gap: 16px; padding: clamp(24px, 4vw, 44px) 16px 20px; border-radius: var(--c-radius); background: var(--c-panel); }
+.net-phone { width: min(280px, 100%); padding: 18px 14px; border: 1px solid var(--c-line); border-radius: 30px; background: var(--c-screen); color: var(--c-text); box-shadow: 0 24px 44px -26px rgb(0 0 0 / .5); font-size: .8125rem; line-height: 1.35; }
+.net-bar { padding: 0 4px 12px; font-weight: 600; }
+.net-feed { display: grid; gap: 10px; }
+.net-post { display: grid; grid-template-columns: 30px 1fr; gap: 4px 10px; align-items: center; padding: 11px; border: 1px solid var(--c-line); border-radius: 14px; }
+.net-post::before { content: ""; width: 30px; height: 30px; border-radius: 50%; background: var(--c-line); }
+.net-post i { grid-column: 1 / -1; height: 6px; margin-top: 4px; border-radius: 6px; background: var(--c-line); }
+.net-post i + i { width: 62%; margin-top: 2px; }
+
+/* The last slot holds the spinner, the error or the new posts, always at the same height */
+.net-slot { display: grid; }
+.net-slot > * { grid-area: 1 / 1; transition: opacity .35s, transform .45s cubic-bezier(.2, .7, .2, 1); }
+.net-new { display: grid; gap: 10px; }
+.net-new .net-post { border-color: var(--c-accent); }
+.net-spin { place-self: center; width: 28px; height: 28px; border: 3px solid var(--c-line); border-top-color: var(--c-accent); border-radius: 50%; }
+.net-error { align-self: center; display: grid; gap: 10px; padding: 14px; border: 1.5px solid var(--c-err); border-radius: 14px; }
+.net-error b { color: var(--c-err); }
+.net-retry { padding: 9px; border-radius: 10px; background: var(--c-err); color: var(--c-screen); font-weight: 600; text-align: center; }
+.net-demo:not([data-state="loading"]) .net-spin,
+.net-demo:not([data-state="error"]) .net-error,
+.net-demo:not([data-state="loaded"]) .net-new { opacity: 0; transform: translateY(10px); }
+.net-status { min-height: 3em; max-width: 34ch; color: var(--c-text); font-size: .9375rem; font-weight: 500; line-height: 1.5; text-align: center; }
+.net-replay { display: none; min-height: 44px; padding: 0 20px; border: 1.5px solid currentColor; border-radius: 999px; background: none; color: var(--c-text); font-weight: 600; font-size: .9375rem; cursor: pointer; }
+.net-ready .net-replay { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .net-demo[data-state="loading"] .net-spin { animation: net-spin .9s linear infinite; }
+  .net-demo[data-nudge] .net-feed { animation: net-nudge .7s ease-in-out; }
+}
+@keyframes net-spin { to { rotate: 1turn; } }
+@keyframes net-nudge { 50% { transform: translateY(-14px); } }
+
+/* The story */
+.net-story { display: grid; gap: 26px; }
+.net-story h3 { margin: 0 0 8px; font-size: 1.1875rem; font-weight: 600; line-height: 1.3; }
+.net-story p, .net-story li { color: var(--c-muted); max-width: 60ch; }
+.net-steps { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.net-steps li { position: relative; padding-left: 40px; counter-increment: step; }
+.net-steps li::before { content: counter(step); position: absolute; left: 0; top: .05em; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--c-accent); color: var(--c-on); font-size: .8125rem; font-weight: 600; line-height: 1; }
+.net-code { margin: 0; padding: 18px; overflow-x: auto; border: 1px solid var(--c-line); border-radius: 14px; background: var(--c-panel); color: var(--c-text); font: 400 .8125rem/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; tab-size: 2; }
+.net-code code { font: inherit; }
+.net-code span { color: var(--c-muted); }

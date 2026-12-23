@@ -451,6 +451,7 @@ h3 { font-size: 1.25rem; line-height: 1.25; font-weight: 600; letter-spacing: -.
 .contact { background-image: radial-gradient(46rem 28rem at 88% 10%, rgb(124 58 237 / .5), transparent 65%), radial-gradient(36rem 24rem at 5% 100%, rgb(13 148 136 / .35), transparent 65%); border-top: 1px solid var(--line); }
 </style>
 <link rel="stylesheet" href="switcher.css">
+<link rel="stylesheet" href="net.css">
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -670,6 +671,65 @@ h3 { font-size: 1.25rem; line-height: 1.25; font-weight: 600; letter-spacing: -.
         <p>Ride booking for the Iraqi market, with GPS tracking, payments and driver verification.</p>
       </article>
     </div>
+  </div>
+</section>
+
+<!-- ============ case study ============ -->
+<section class="section tight net net--night" id="case" aria-labelledby="case-title">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2 id="case-title">When the network fails</h2>
+      <p>One real case from Stylist: the Community feed, built with Riverpod and Dio.</p>
+    </div>
+      <div class="net-grid">
+        <div class="net-demo reveal" data-state="error">
+          <div class="net-phone" role="img" aria-label="Illustration of the feed: posts 19 and 20 stay on screen while page 3 fails with a connection error and a Retry button, then posts 21 and 22 load">
+            <div aria-hidden="true">
+              <p class="net-bar">Community</p>
+              <div class="net-feed">
+                <div class="net-post"><span>Post 19</span><i></i><i></i></div>
+                <div class="net-post"><span>Post 20</span><i></i><i></i></div>
+                <div class="net-slot">
+                  <span class="net-spin"></span>
+                  <div class="net-error"><b>Error</b><span>Connection error. Please check your internet connection.</span><span class="net-retry">Retry</span></div>
+                  <div class="net-new"><div class="net-post"><span>Post 21</span><i></i><i></i></div><div class="net-post"><span>Post 22</span><i></i><i></i></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="net-status">The connection drops. The loaded posts stay.</p>
+          <button class="net-replay" type="button">Play again</button>
+        </div>
+        <div class="net-story reveal">
+          <div>
+            <h3>The problem</h3>
+            <p>A user has scrolled through two pages of posts when the connection drops. A full-screen error would hide everything they had already loaded.</p>
+          </div>
+          <div>
+            <h3>What the app does</h3>
+            <ol class="net-steps">
+              <li>Turns the failed request into a clear message: no connection, timeout or server error.</li>
+              <li>Keeps the loaded posts on screen, with the error and a Retry button below them.</li>
+              <li>Steps the page counter back, so scrolling again asks for page 3, not page 4.</li>
+              <li>Shows a full error screen with Retry only when the very first page fails.</li>
+            </ol>
+          </div>
+          <pre class="net-code" tabindex="0" role="region" aria-label="Simplified Dart example"><code><span>// Simplified example</span>
+void onPageFailed(String message) {
+  page--; <span>// retry the same page</span>
+  loadingMore = false;
+
+  state = FeedState.error(
+    message: message,
+    posts: posts, <span>// keep loaded posts</span>
+  );
+}</code></pre>
+          <div>
+            <h3>What I’d improve next</h3>
+            <p>The Retry button reloads the feed from page 1. I’d make it request only the failed page, so the user keeps their place.</p>
+          </div>
+        </div>
+      </div>
   </div>
 </section>
 
@@ -945,5 +1005,6 @@ h3 { font-size: 1.25rem; line-height: 1.25; font-weight: 600; letter-spacing: -.
   <a href="blue.html" style="--dot:#0b50d8">Blue</a>
   <a href="night.html" style="--dot:#8b5cf6" aria-current="page">Night</a>
 </nav>
+<script src="net.js" defer></script>
 </body>
 </html>
