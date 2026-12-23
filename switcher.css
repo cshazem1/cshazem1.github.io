@@ -1,0 +1,21 @@
+/* Style switcher, shared by index.html, blue.html and night.html */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+.styles {
+  position: fixed; z-index: 95; left: max(14px, env(safe-area-inset-left)); bottom: max(16px, env(safe-area-inset-bottom));
+  display: flex; align-items: center; gap: 2px; padding: 4px;
+  border: 1px solid rgb(255 255 255 / .16); border-radius: 999px;
+  background: #16171c; color: #fff; box-shadow: 0 10px 28px rgb(0 0 0 / .28);
+  font: 600 14px/1 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  view-transition-name: styles;
+}
+.styles a {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px;
+  border-radius: 999px; color: #d3d6de; text-decoration: none; transition: background-color .2s, color .2s;
+}
+.styles a::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--dot); box-shadow: 0 0 0 1.5px rgb(255 255 255 / .55); }
+.styles a:hover { color: #fff; background: rgb(255 255 255 / .1); }
+.styles a[aria-current] { color: #111; background: #fff; }
+.styles a[aria-current]::before { box-shadow: 0 0 0 1.5px rgb(0 0 0 / .35); }
+.styles a:focus-visible { outline: 3px solid #7aa7ff; outline-offset: 2px; }
+@media (max-width: 400px) { .styles a { padding: 0 11px; gap: 6px; } }
+@media print { .styles { display: none; } }
