@@ -471,6 +471,9 @@ main:focus { outline: none; }
 .app--stylist { --hue: 315; }
 .app--afiti   { --hue: 350; }
 .app--rashed  { --hue: 55; }
+.app--sahm    { --hue: 140; }
+.app--omar    { --hue: 255; }
+.app--rateel  { --hue: 85; }
 
 .apps { display: grid; gap: clamp(16px, 2.4vw, 28px); counter-reset: app; }
 
@@ -487,8 +490,8 @@ main:focus { outline: none; }
 }
 
 .app-head { grid-area: head; display: flex; align-items: center; gap: 16px; min-width: 0; }
-.app-head::after {   /* 01 / 05 */
-  content: "0" counter(app) " / 06"; align-self: flex-start; margin-left: auto; padding-left: 8px;
+.app-head::after {   /* 01 / 09 */
+  content: "0" counter(app) " / 09"; align-self: flex-start; margin-left: auto; padding-left: 8px;
   color: var(--muted); font: 600 .8125rem/1.6 var(--mono); white-space: nowrap;
 }
 .app-icon {
@@ -525,7 +528,12 @@ main:focus { outline: none; }
 .app-screens img:last-child { margin-right: auto; }     /* and lets it scroll when it does not */
 .app-screens .screen--bare { border: 5px solid var(--ink); border-radius: 24px; background: var(--ink); }   /* plain screenshots get a slim bezel */
 
+.app-art { grid-area: screens; margin: 22px 0 0; }
+.app-art img { width: 100%; border-radius: 18px; box-shadow: var(--shadow-screen); }
+.app-art figcaption { margin-top: 12px; font-size: .875rem; color: var(--muted); }
+
 @media (min-width: 900px) {
+  .app-art { align-self: center; margin: 0; }
   .app {
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: clamp(32px, 5vw, 72px);
     grid-template-rows: 1fr auto auto auto auto 1fr;
@@ -954,8 +962,8 @@ a.cert:active { color: var(--brand-text); }
     <div class="wrap">
       <div class="section-head reveal">
         <p class="eyebrow">Selected work</p>
-        <h2 id="work-title">Six apps you can install today</h2>
-        <p class="lede">All six are live on Google Play, the App Store or both. The screens come from the apps and their store listings.</p>
+        <h2 id="work-title">Eight apps you can install today</h2>
+        <p class="lede">All eight are live on Google Play, five also on the App Store. The ninth is a ride-booking app for Iraq. The screens come from the apps and their store listings.</p>
       </div>
 
       <div class="apps">
@@ -1109,60 +1117,75 @@ a.cert:active { color: var(--brand-text); }
           </div>
         </article>
 
-      </div>
-    </div>
-  </section>
-
-  <!-- ====================== More client work ====================== -->
-  <section class="section section--close" id="more" data-nav="work" aria-labelledby="more-title">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow">Also shipped</p>
-        <h2 id="more-title">More client work</h2>
-      </div>
-
-      <div class="more-grid stagger">
-        <article class="mini reveal" aria-labelledby="mini-sahm">
-          <div class="mini-head">
-            <img class="mini-icon" src="img/sahm_icon.jpg" width="192" height="192" alt="" loading="lazy" decoding="async">
+        <article class="app app--sahm reveal" id="sahm-araby" aria-labelledby="app-sahm">
+          <div class="app-head">
+            <img class="app-icon" src="img/sahm_icon.jpg" width="192" height="192" alt="" loading="lazy" decoding="async">
             <div>
-              <h3 id="mini-sahm">Sahm Araby</h3>
-              <p class="mini-role">At Tech4Life · Part time</p>
+              <h3 class="app-name" id="app-sahm">Sahm Araby</h3>
+              <p class="app-role">At Tech4Life · Part time</p>
             </div>
           </div>
-          <p class="mini-text">E-commerce for locally made products. Built new screens, integrated APIs and Google Maps with Cubit, and made loading faster.</p>
-          <p class="mini-proof"><strong>40%</strong> faster loading</p>
-          <div class="mini-links">
-            <a class="btn btn--ink btn--sm" href="https://play.google.com/store/apps/details?id=com.newSahmaraby.app" aria-label="Sahm Araby on Google Play">Google Play <svg class="icon icon-out" aria-hidden="true"><use href="#i-out"/></svg></a>
-            <a class="btn btn--ink btn--sm" href="https://apps.apple.com/us/app/id6755391700" aria-label="Sahm Araby on the App Store">App Store <svg class="icon icon-out" aria-hidden="true"><use href="#i-out"/></svg></a>
+          <p class="app-lede">E-commerce for locally made products.</p>
+          <ul class="app-points" role="list">
+            <li>New screens built for the app</li>
+            <li>APIs and Google Maps integrated with Cubit</li>
+            <li>Loading made 40% faster</li>
+          </ul>
+          <div class="app-links">
+            <a class="btn btn--ink" href="https://play.google.com/store/apps/details?id=com.newSahmaraby.app" aria-label="Sahm Araby on Google Play">Google Play <svg class="icon icon-out" aria-hidden="true"><use href="#i-out"/></svg></a>
+            <a class="btn btn--ink" href="https://apps.apple.com/us/app/id6755391700" aria-label="Sahm Araby on the App Store">App Store <svg class="icon icon-out" aria-hidden="true"><use href="#i-out"/></svg></a>
+          </div>
+          <div class="app-screens">
+            <img src="img/sahm_1.jpg" width="460" height="999" alt="Sahm Araby home screen with categories and offers" loading="lazy" decoding="async">
+            <img src="img/sahm_4.jpg" width="460" height="999" alt="Sahm Araby discounts screen with a countdown" loading="lazy" decoding="async">
+            <img src="img/sahm_5.jpg" width="460" height="999" alt="Sahm Araby order details screen with two stores" loading="lazy" decoding="async">
           </div>
         </article>
 
-        <article class="mini reveal" aria-labelledby="mini-omar">
-          <div class="mini-head">
-            <img class="mini-icon" src="img/omar_icon.jpg" width="192" height="192" alt="" loading="lazy" decoding="async">
+        <article class="app app--omar reveal" id="dr-omar-kamel" aria-labelledby="app-omar">
+          <div class="app-head">
+            <img class="app-icon" src="img/omar_icon.jpg" width="192" height="192" alt="" loading="lazy" decoding="async">
             <div>
-              <h3 id="mini-omar">Dr Omar Kamel</h3>
-              <p class="mini-role">At Tech4Life · Part time</p>
+              <h3 class="app-name" id="app-omar">Dr Omar Kamel</h3>
+              <p class="app-role">At Tech4Life · Part time</p>
             </div>
           </div>
-          <p class="mini-text">A library of religious books and audio. Improved audio playback, fixed overlapping sound and made books load faster.</p>
-          <p class="mini-proof"><strong>95%</strong> faster book loading</p>
-          <div class="mini-links">
-            <a class="btn btn--ink btn--sm" href="https://play.google.com/store/apps/details?id=com.okamel.doctoromar" aria-label="Dr Omar Kamel on Google Play">Google Play <svg class="icon icon-out" aria-hidden="true"><use href="#i-out"/></svg></a>
+          <p class="app-lede">A library of religious books and audio.</p>
+          <ul class="app-points" role="list">
+            <li>Audio playback improved</li>
+            <li>Overlapping sound fixed</li>
+            <li>Book loading made 95% faster</li>
+          </ul>
+          <div class="app-links">
+            <a class="btn btn--ink" href="https://play.google.com/store/apps/details?id=com.okamel.doctoromar" aria-label="Dr Omar Kamel on Google Play">Google Play <svg class="icon icon-out" aria-hidden="true"><use href="#i-out"/></svg></a>
+          </div>
+          <div class="app-screens">
+            <img src="img/omar_1.jpg" width="460" height="818" alt="Dr Omar Kamel home screen with new books and audio" loading="lazy" decoding="async">
+            <img src="img/omar_2.jpg" width="460" height="818" alt="Dr Omar Kamel books screen" loading="lazy" decoding="async">
+            <img src="img/omar_3.jpg" width="460" height="818" alt="Dr Omar Kamel audio player screen" loading="lazy" decoding="async">
           </div>
         </article>
 
-        <article class="mini reveal" aria-labelledby="mini-rateel">
-          <div class="mini-head">
-            <span class="mini-icon mini-icon--none" aria-hidden="true"><svg class="icon"><use href="#i-pin"/></svg></span>
+        <article class="app app--rateel reveal" id="rateel-taxi" aria-labelledby="app-rateel">
+          <div class="app-head">
+            <img class="app-icon" src="img/rateel_icon.svg" width="192" height="192" alt="" loading="lazy" decoding="async">
             <div>
-              <h3 id="mini-rateel">Rateel Taxi</h3>
-              <p class="mini-role">At Code Craft · Part time, remote</p>
+              <h3 class="app-name" id="app-rateel">Rateel Taxi</h3>
+              <p class="app-role">At Code Craft · Part time, remote</p>
             </div>
           </div>
-          <p class="mini-text">Ride booking for the Iraqi market, with GPS tracking, payments and driver verification.</p>
+          <p class="app-lede">Ride booking for the Iraqi market.</p>
+          <ul class="app-points" role="list">
+            <li>GPS tracking</li>
+            <li>Payments</li>
+            <li>Driver verification</li>
+          </ul>
+          <figure class="app-art">
+            <img src="img/rateel_route.svg" width="900" height="560" alt="Illustrated map with a taxi route from pickup to destination" loading="lazy" decoding="async">
+            <figcaption>Route illustration, not an app screen</figcaption>
+          </figure>
         </article>
+
       </div>
     </div>
   </section>

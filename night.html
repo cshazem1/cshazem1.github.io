@@ -295,6 +295,9 @@ h3 { font-size: 1.25rem; line-height: 1.25; font-weight: 600; letter-spacing: -.
   .shots img { box-shadow: 0 0 0 1px rgb(255 255 255 / .06), 0 16px 34px rgb(0 0 0 / .5); }
 }
 
+.shots.art { display: block; margin: 0; }
+.art figcaption { margin-top: 12px; font-size: .875rem; color: var(--muted); }
+
 /* ---------- more client work ---------- */
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); }
 .card {
@@ -534,7 +537,7 @@ h3 { font-size: 1.25rem; line-height: 1.25; font-weight: 600; letter-spacing: -.
   <div class="wrap">
     <div class="head reveal">
       <h2 id="work-title">Selected work</h2>
-      <p>Six apps you can install today.</p>
+      <p>Eight apps you can install today, and a ride-booking app.</p>
     </div>
 
     <div class="stages">
@@ -668,30 +671,65 @@ h3 { font-size: 1.25rem; line-height: 1.25; font-weight: 600; letter-spacing: -.
           <li class="reveal" style="--i:3"><img src="img/rashed_3.webp" width="460" height="818" alt="Rashed: choosing a technician" loading="lazy" decoding="async"></li>
         </ul>
       </article>
-    </div>
 
-    <div class="head sub reveal">
-      <h2>More client work</h2>
-    </div>
-    <div class="cards">
-      <article class="card reveal" style="--i:0">
-        <div class="app"><img src="img/sahm_icon.webp" width="192" height="192" alt="" loading="lazy" decoding="async"><h3>Sahm Araby</h3></div>
-        <p>E-commerce for locally made products. Built new screens, integrated APIs and Google Maps with Cubit, and made loading <b>40% faster</b>.</p>
-        <div class="stores">
-          <a class="text-link" href="https://play.google.com/store/apps/details?id=com.newSahmaraby.app" aria-label="Sahm Araby on Google Play">Google Play<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
-          <a class="text-link" href="https://apps.apple.com/us/app/id6755391700" aria-label="Sahm Araby on the App Store">App Store<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
+      <article class="stage reveal" id="sahm-araby" style="--h:140">
+        <div class="copy">
+          <div class="app"><img src="img/sahm_icon.jpg" width="192" height="192" alt="" loading="lazy" decoding="async"><h3>Sahm Araby</h3></div>
+          <p class="tag">Tech4Life, part time</p>
+          <p class="desc">E-commerce for locally made products.</p>
+          <ul class="points">
+            <li>New screens built for the app</li>
+            <li>APIs and Google Maps integrated with Cubit</li>
+            <li>Loading made 40% faster</li>
+          </ul>
+          <div class="stores">
+            <a class="btn" href="https://play.google.com/store/apps/details?id=com.newSahmaraby.app" aria-label="Sahm Araby on Google Play">Google Play<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
+            <a class="btn ghost" href="https://apps.apple.com/us/app/id6755391700" aria-label="Sahm Araby on the App Store">App Store<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
+          </div>
         </div>
+        <ul class="shots">
+          <li class="reveal" style="--i:1"><img src="img/sahm_1.jpg" width="460" height="999" alt="Sahm Araby home screen with categories and offers" loading="lazy" decoding="async"></li>
+          <li class="reveal" style="--i:2"><img src="img/sahm_4.jpg" width="460" height="999" alt="Sahm Araby discounts screen with a countdown" loading="lazy" decoding="async"></li>
+          <li class="reveal" style="--i:3"><img src="img/sahm_5.jpg" width="460" height="999" alt="Sahm Araby order details screen with two stores" loading="lazy" decoding="async"></li>
+        </ul>
       </article>
-      <article class="card reveal" style="--i:1">
-        <div class="app"><img src="img/omar_icon.webp" width="192" height="192" alt="" loading="lazy" decoding="async"><h3>Dr Omar Kamel</h3></div>
-        <p>A library of religious books and audio. Improved audio playback, fixed overlapping sound and made book loading <b>95% faster</b>.</p>
-        <div class="stores">
-          <a class="text-link" href="https://play.google.com/store/apps/details?id=com.okamel.doctoromar" aria-label="Dr Omar Kamel on Google Play">Google Play<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
+
+      <article class="stage reveal" id="dr-omar-kamel" style="--h:255">
+        <div class="copy">
+          <div class="app"><img src="img/omar_icon.jpg" width="192" height="192" alt="" loading="lazy" decoding="async"><h3>Dr Omar Kamel</h3></div>
+          <p class="tag">Tech4Life, part time</p>
+          <p class="desc">A library of religious books and audio.</p>
+          <ul class="points">
+            <li>Audio playback improved</li>
+            <li>Overlapping sound fixed</li>
+            <li>Book loading made 95% faster</li>
+          </ul>
+          <div class="stores">
+            <a class="btn" href="https://play.google.com/store/apps/details?id=com.okamel.doctoromar" aria-label="Dr Omar Kamel on Google Play">Google Play<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
+          </div>
         </div>
+        <ul class="shots">
+          <li class="reveal" style="--i:1"><img src="img/omar_1.jpg" width="460" height="818" alt="Dr Omar Kamel home screen with new books and audio" loading="lazy" decoding="async"></li>
+          <li class="reveal" style="--i:2"><img src="img/omar_2.jpg" width="460" height="818" alt="Dr Omar Kamel books screen" loading="lazy" decoding="async"></li>
+          <li class="reveal" style="--i:3"><img src="img/omar_3.jpg" width="460" height="818" alt="Dr Omar Kamel audio player screen" loading="lazy" decoding="async"></li>
+        </ul>
       </article>
-      <article class="card reveal" style="--i:2">
-        <div class="app"><span class="glyph" aria-hidden="true"><svg><use href="#i-pin"/></svg></span><h3>Rateel Taxi</h3></div>
-        <p>Ride booking for the Iraqi market, with GPS tracking, payments and driver verification.</p>
+
+      <article class="stage reveal" id="rateel-taxi" style="--h:85">
+        <div class="copy">
+          <div class="app"><img src="img/rateel_icon.svg" width="192" height="192" alt="" loading="lazy" decoding="async"><h3>Rateel Taxi</h3></div>
+          <p class="tag">Code Craft, part time, remote</p>
+          <p class="desc">Ride booking for the Iraqi market.</p>
+          <ul class="points">
+            <li>GPS tracking</li>
+            <li>Payments</li>
+            <li>Driver verification</li>
+          </ul>
+        </div>
+        <figure class="shots art">
+          <img src="img/rateel_route.svg" width="900" height="560" alt="Illustrated map with a taxi route from pickup to destination" loading="lazy" decoding="async">
+          <figcaption>Route illustration, not an app screen</figcaption>
+        </figure>
       </article>
     </div>
   </div>

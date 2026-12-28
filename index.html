@@ -528,26 +528,9 @@ code { font-family: var(--mono); font-size: .92em; }
   .case--lead .shot { width: auto; }
 }
 
-/* More client work: three ruled columns */
-.more { padding-top: clamp(40px, 6vw, 72px); border-top: 1px solid var(--rule); }
-.more-head { display: grid; gap: 8px 48px; margin-bottom: clamp(20px, 3vw, 32px); }
-.more-head h3 { font: 400 clamp(2rem, 5vw, 3rem)/1.05 var(--serif); letter-spacing: -.01em; }
-.more-head p { max-width: 42ch; color: var(--ink-2); }
-.client { padding: 24px 0 18px; border-top: 1px solid var(--rule); }
-.client-head { display: flex; align-items: center; gap: 14px; }
-.client-head img, .client-mono { flex: none; width: 48px; height: 48px; border-radius: 24%; box-shadow: 0 0 0 1px var(--edge); }
-.client-mono { display: grid; place-items: center; font: 400 1.375rem/1 var(--serif); color: var(--ink-3); }
-.client h4 { font: 400 clamp(1.75rem, 3vw, 2.125rem)/1.05 var(--serif); }
-.client .label { margin-top: 18px; }
-.client-text { margin-top: 6px; color: var(--ink-2); }
-.client-links { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: 6px; }
-@media (min-width: 900px) {
-  .more-head { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; }
-  .clients { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--rule); }
-  .client { padding: 28px 32px 8px; border-top: 0; border-left: 1px solid var(--rule); }
-  .client:first-child { padding-left: 0; border-left: 0; }
-  .client:last-child { padding-right: 0; }
-}
+/* One wide drawing instead of screens */
+.shots--art { display: block; margin-inline: 0; padding-inline: 0; overflow: visible; }
+.shots--art .shot { width: auto; }
 
 /* ---------- Live audio ----------------------------------------------------- */
 .seats {
@@ -941,14 +924,14 @@ code { font-family: var(--mono); font-size: .92em; }
     <div class="wrap">
       <header class="sec-head reveal">
         <h2 id="work-title">Selected work</h2>
-        <p>Six apps that are live on the stores today, shown with their store screens.</p>
+        <p>Eight apps that are live on the stores today, shown with their store screens, and a ride-booking app.</p>
       </header>
 
       <!-- 01 EV Cozmo (lead story) -->
       <article class="case case--lead" id="ev-cozmo" aria-labelledby="ev-cozmo-title">
         <div class="case-text">
           <div class="case-intro reveal">
-            <p class="case-meta label"><span class="case-no">01 / 06</span><span>Built at HNE Futures, full time</span></p>
+            <p class="case-meta label"><span class="case-no">01 / 09</span><span>Built at HNE Futures, full time</span></p>
             <div class="case-title">
               <img src="img/ev_icon.jpg" width="192" height="192" alt="" loading="lazy" decoding="async">
               <h3 id="ev-cozmo-title">EV Cozmo</h3>
@@ -990,7 +973,7 @@ code { font-family: var(--mono); font-size: .92em; }
       <article class="case" id="akla-w-herfa" aria-labelledby="akla-w-herfa-title">
         <div class="case-text">
           <div class="case-intro reveal">
-            <p class="case-meta label"><span class="case-no">02 / 06</span><span>Multi-vendor marketplace</span></p>
+            <p class="case-meta label"><span class="case-no">02 / 09</span><span>Multi-vendor marketplace</span></p>
             <div class="case-title">
               <img src="img/akla_icon.jpg" width="192" height="192" alt="" loading="lazy" decoding="async">
               <h3 id="akla-w-herfa-title">Akla w Herfa</h3>
@@ -1028,7 +1011,7 @@ code { font-family: var(--mono); font-size: .92em; }
       <article class="case" id="hne-futures" aria-labelledby="hne-futures-title">
         <div class="case-text">
           <div class="case-intro reveal">
-            <p class="case-meta label"><span class="case-no">03 / 06</span><span>Built at HNE Futures, full time</span></p>
+            <p class="case-meta label"><span class="case-no">03 / 09</span><span>Built at HNE Futures, full time</span></p>
             <div class="case-title">
               <img src="img/hne_icon.jpg" width="192" height="192" alt="" loading="lazy" decoding="async">
               <h3 id="hne-futures-title">HNE Futures</h3>
@@ -1064,7 +1047,7 @@ code { font-family: var(--mono); font-size: .92em; }
       <article class="case" id="stylist" aria-labelledby="stylist-title">
         <div class="case-text">
           <div class="case-intro reveal">
-            <p class="case-meta label"><span class="case-no">04 / 06</span><span>Service provider app</span></p>
+            <p class="case-meta label"><span class="case-no">04 / 09</span><span>Service provider app</span></p>
             <div class="case-title">
               <img src="img/style_icon.jpg" width="192" height="192" alt="" loading="lazy" decoding="async">
               <h3 id="stylist-title">Stylist</h3>
@@ -1101,7 +1084,7 @@ code { font-family: var(--mono); font-size: .92em; }
       <article class="case" id="afiti" aria-labelledby="afiti-title">
         <div class="case-text">
           <div class="case-intro reveal">
-            <p class="case-meta label"><span class="case-no">05 / 06</span><span>Healthcare and pharmacy</span></p>
+            <p class="case-meta label"><span class="case-no">05 / 09</span><span>Healthcare and pharmacy</span></p>
             <div class="case-title">
               <img src="img/afiti_icon.jpg" width="192" height="192" alt="" loading="lazy" decoding="async">
               <h3 id="afiti-title">Afiti</h3>
@@ -1138,7 +1121,7 @@ code { font-family: var(--mono); font-size: .92em; }
       <article class="case" id="rashed" aria-labelledby="rashed-title">
         <div class="case-text">
           <div class="case-intro reveal">
-            <p class="case-meta label"><span class="case-no">06 / 06</span><span>Services marketplace</span></p>
+            <p class="case-meta label"><span class="case-no">06 / 09</span><span>Services marketplace</span></p>
             <div class="case-title">
               <img src="img/rashed_icon.jpg" width="192" height="192" alt="" loading="lazy" decoding="async">
               <h3 id="rashed-title">Rashed</h3>
@@ -1168,46 +1151,103 @@ code { font-family: var(--mono); font-size: .92em; }
         </div>
       </article>
 
-      <!-- More client work -->
-      <div class="more">
-        <header class="more-head reveal">
-          <h3>More client work</h3>
-          <p>Two more of the eight live apps, and a ride-booking app.</p>
-        </header>
-        <ul class="clients reveal-group">
-          <li class="client">
-            <div class="client-head">
+      <!-- 07 Sahm Araby -->
+      <article class="case" id="sahm-araby" aria-labelledby="sahm-araby-title">
+        <div class="case-text">
+          <div class="case-intro reveal">
+            <p class="case-meta label"><span class="case-no">07 / 09</span><span>Tech4Life, part time</span></p>
+            <div class="case-title">
               <img src="img/sahm_icon.jpg" width="192" height="192" alt="" loading="lazy" decoding="async">
-              <h4>Sahm Araby</h4>
+              <h3 id="sahm-araby-title">Sahm Araby</h3>
             </div>
-            <p class="label">Tech4Life, part time</p>
-            <p class="client-text">E-commerce for locally made products. Built new screens, integrated APIs and Google Maps with Cubit, and made loading 40% faster.</p>
-            <p class="client-links">
-              <a class="link" href="https://play.google.com/store/apps/details?id=com.newSahmaraby.app" aria-label="Sahm Araby on Google Play">Google Play <svg class="i i-ext" aria-hidden="true"><use href="#i-ext"/></svg></a>
-              <a class="link" href="https://apps.apple.com/us/app/id6755391700" aria-label="Sahm Araby on the App Store">App Store <svg class="i i-ext" aria-hidden="true"><use href="#i-ext"/></svg></a>
-            </p>
-          </li>
-          <li class="client">
-            <div class="client-head">
+            <p class="case-deck">E-commerce for locally made products.</p>
+          </div>
+          <ul class="case-points reveal-group">
+            <li>New screens built for the app</li>
+            <li>APIs and Google Maps integrated with Cubit</li>
+            <li>Loading made 40% faster</li>
+          </ul>
+          <div class="case-links reveal">
+            <a class="btn" href="https://play.google.com/store/apps/details?id=com.newSahmaraby.app" aria-label="Sahm Araby on Google Play">Google Play <svg class="i i-ext" aria-hidden="true"><use href="#i-ext"/></svg></a>
+            <a class="btn" href="https://apps.apple.com/us/app/id6755391700" aria-label="Sahm Araby on the App Store">App Store <svg class="i i-ext" aria-hidden="true"><use href="#i-ext"/></svg></a>
+          </div>
+        </div>
+        <div class="shots shots--3 reveal-group">
+          <figure class="shot">
+            <div class="frame"><img src="img/sahm_1.jpg" width="460" height="999" alt="Sahm Araby home screen with categories and offers" loading="lazy" decoding="async"></div>
+            <figcaption>Home and product search</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="frame"><img src="img/sahm_4.jpg" width="460" height="999" alt="Sahm Araby discounts screen with a countdown" loading="lazy" decoding="async"></div>
+            <figcaption>Discounts</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="frame"><img src="img/sahm_5.jpg" width="460" height="999" alt="Sahm Araby order details screen with two stores" loading="lazy" decoding="async"></div>
+            <figcaption>Order details</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- 08 Dr Omar Kamel -->
+      <article class="case" id="dr-omar-kamel" aria-labelledby="dr-omar-kamel-title">
+        <div class="case-text">
+          <div class="case-intro reveal">
+            <p class="case-meta label"><span class="case-no">08 / 09</span><span>Tech4Life, part time</span></p>
+            <div class="case-title">
               <img src="img/omar_icon.jpg" width="192" height="192" alt="" loading="lazy" decoding="async">
-              <h4>Dr Omar Kamel</h4>
+              <h3 id="dr-omar-kamel-title">Dr Omar Kamel</h3>
             </div>
-            <p class="label">Tech4Life, part time</p>
-            <p class="client-text">A library of religious books and audio. Improved audio playback, fixed overlapping sound and made book loading 95% faster.</p>
-            <p class="client-links">
-              <a class="link" href="https://play.google.com/store/apps/details?id=com.okamel.doctoromar" aria-label="Dr Omar Kamel on Google Play">Google Play <svg class="i i-ext" aria-hidden="true"><use href="#i-ext"/></svg></a>
-            </p>
-          </li>
-          <li class="client">
-            <div class="client-head">
-              <span class="client-mono" aria-hidden="true">RT</span>
-              <h4>Rateel Taxi</h4>
+            <p class="case-deck">A library of religious books and audio.</p>
+          </div>
+          <ul class="case-points reveal-group">
+            <li>Audio playback improved</li>
+            <li>Overlapping sound fixed</li>
+            <li>Book loading made 95% faster</li>
+          </ul>
+          <div class="case-links reveal">
+            <a class="btn" href="https://play.google.com/store/apps/details?id=com.okamel.doctoromar" aria-label="Dr Omar Kamel on Google Play">Google Play <svg class="i i-ext" aria-hidden="true"><use href="#i-ext"/></svg></a>
+          </div>
+        </div>
+        <div class="shots shots--3 reveal-group">
+          <figure class="shot">
+            <div class="frame"><img src="img/omar_1.jpg" width="460" height="818" alt="Dr Omar Kamel home screen with new books and audio" loading="lazy" decoding="async"></div>
+            <figcaption>Home</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="frame"><img src="img/omar_2.jpg" width="460" height="818" alt="Dr Omar Kamel books screen" loading="lazy" decoding="async"></div>
+            <figcaption>Books</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="frame"><img src="img/omar_3.jpg" width="460" height="818" alt="Dr Omar Kamel audio player screen" loading="lazy" decoding="async"></div>
+            <figcaption>Audio player</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- 09 Rateel Taxi -->
+      <article class="case" id="rateel-taxi" aria-labelledby="rateel-taxi-title">
+        <div class="case-text">
+          <div class="case-intro reveal">
+            <p class="case-meta label"><span class="case-no">09 / 09</span><span>Code Craft, part time, remote</span></p>
+            <div class="case-title">
+              <img src="img/rateel_icon.svg" width="192" height="192" alt="" loading="lazy" decoding="async">
+              <h3 id="rateel-taxi-title">Rateel Taxi</h3>
             </div>
-            <p class="label">Code Craft, part time, remote</p>
-            <p class="client-text">Ride booking for the Iraqi market, with GPS tracking, payments and driver verification.</p>
-          </li>
-        </ul>
-      </div>
+            <p class="case-deck">Ride booking for the Iraqi market.</p>
+          </div>
+          <ul class="case-points reveal-group">
+            <li>GPS tracking</li>
+            <li>Payments</li>
+            <li>Driver verification</li>
+          </ul>
+        </div>
+        <div class="shots shots--art reveal-group">
+          <figure class="shot">
+            <div class="frame"><img src="img/rateel_route.svg" width="900" height="560" alt="Illustrated map with a taxi route from pickup to destination" loading="lazy" decoding="async"></div>
+            <figcaption>Route illustration, not an app screen</figcaption>
+          </figure>
+        </div>
+      </article>
     </div>
   </section>
 
