@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hazem Mahmoud - Flutter Developer</title>
-<meta name="description" content="Hazem Mahmoud is a Flutter developer in Egypt with seven apps live on Google Play and the App Store, plus a live audio room package published on pub.dev.">
+<meta name="description" content="Hazem Mahmoud is a Flutter developer in Egypt with eight apps live on Google Play, five also on the App Store, plus a live audio room package published on pub.dev.">
 <meta name="author" content="Hazem Mahmoud Mohamed">
 <link rel="canonical" href="https://cshazem1.github.io/">
 
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hazem Mahmoud">
 <meta property="og:title" content="Hazem Mahmoud - Flutter Developer">
-<meta property="og:description" content="Flutter developer in Egypt. Seven apps live on Google Play and the App Store, plus a live audio room package published on pub.dev.">
+<meta property="og:description" content="Flutter developer in Egypt. Eight apps live on Google Play, five also on the App Store, plus a live audio room package published on pub.dev.">
 <meta property="og:url" content="https://cshazem1.github.io/">
 <meta property="og:image" content="https://cshazem1.github.io/og.png">
 <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
 <meta property="og:image:alt" content="Hazem Mahmoud - Flutter Developer">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Hazem Mahmoud - Flutter Developer">
-<meta name="twitter:description" content="Flutter developer in Egypt. Seven apps live on Google Play and the App Store, plus a live audio room package published on pub.dev.">
+<meta name="twitter:description" content="Flutter developer in Egypt. Eight apps live on Google Play, five also on the App Store, plus a live audio room package published on pub.dev.">
 <meta name="twitter:image" content="https://cshazem1.github.io/og.png">
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -421,7 +421,7 @@ code { font-family: var(--mono); font-size: .92em; }
 }
 @media (min-width: 700px) {
   .plates {
-    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(12px, 2vw, 24px);
+    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(12px, 1.7vw, 22px);
     margin-inline: 0; padding: 0; overflow: visible; scroll-snap-type: none;
   }
   .plates li { width: auto; }
@@ -766,6 +766,7 @@ code { font-family: var(--mono); font-size: .92em; }
   .js .plates li:nth-child(3) .plate, .js .plates li:nth-child(3) img { animation-delay: 500ms; }
   .js .plates li:nth-child(4) .plate, .js .plates li:nth-child(4) img { animation-delay: 570ms; }
   .js .plates li:nth-child(5) .plate, .js .plates li:nth-child(5) img { animation-delay: 640ms; }
+  .js .plates li:nth-child(6) .plate, .js .plates li:nth-child(6) img { animation-delay: 710ms; }
 
   /* Speaking seats ring three times when the diagram comes into view */
   .js .room.is-in .pulse { animation: pulse 1.6s var(--ease) .5s 3 forwards; }
@@ -779,6 +780,7 @@ code { font-family: var(--mono); font-size: .92em; }
       .plates li:nth-child(3) { --drift: -22px; }
       .plates li:nth-child(4) { --drift: -52px; }
       .plates li:nth-child(5) { --drift: -30px; }
+      .plates li:nth-child(6) { --drift: -46px; }
     }
   }
 }
@@ -872,11 +874,11 @@ code { font-family: var(--mono); font-size: .92em; }
           <h1 id="hero-title">
             <span class="line"><span>Hazem Mahmoud.</span></span>
             <span class="line"><span>Flutter developer.</span></span>
-            <span class="line"><span><em>Seven apps live.</em></span></span>
+            <span class="line"><span><em>Eight apps live.</em></span></span>
           </h1>
         </div>
         <div class="hero-side">
-          <p class="lede">I build Android and iOS apps with Flutter: EV charging, e-commerce, healthcare, booking and live audio. Seven of them are live on Google Play and the App Store.</p>
+          <p class="lede">I build Android and iOS apps with Flutter: EV charging, e-commerce, healthcare, booking and live audio. Eight of them are live on Google Play, five also on the App Store.</p>
           <div class="hero-actions">
             <a class="btn btn--solid" href="#work">See my work <svg class="i i-down" aria-hidden="true"><use href="#i-down"/></svg></a>
             <a class="btn" href="Hazem-Mahmoud-Flutter-Developer-CV.pdf" download><svg class="i i-file" aria-hidden="true"><use href="#i-file"/></svg> Download CV</a>
@@ -885,6 +887,7 @@ code { font-family: var(--mono); font-size: .92em; }
             <p class="label" id="apps-label">Live on Google Play and the App Store</p>
             <ul class="app-icons" aria-labelledby="apps-label">
               <li><img src="img/ev_icon.jpg" width="192" height="192" alt="EV Cozmo app icon"></li>
+              <li><img src="img/akla_icon.jpg" width="192" height="192" alt="Akla w Herfa app icon"></li>
               <li><img src="img/hne_icon.jpg" width="192" height="192" alt="HNE Futures app icon"></li>
               <li><img src="img/style_icon.jpg" width="192" height="192" alt="Stylist app icon"></li>
               <li><img src="img/afiti_icon.jpg" width="192" height="192" alt="Afiti app icon"></li>
@@ -901,26 +904,30 @@ code { font-family: var(--mono); font-size: .92em; }
           <span class="frame"><img src="img/ev_3.jpg" width="460" height="999" alt="EV Cozmo marketplace screen" fetchpriority="high"></span>
           <span class="plate-cap"><span class="plate-no">01</span><span class="plate-name">EV Cozmo</span><span class="plate-kind">EV companion</span></span>
         </a></li>
+        <li><a class="plate" href="#akla-w-herfa">
+          <span class="frame"><img src="img/akla_0.jpg" width="460" height="818" alt="Akla w Herfa customer home with categories and popular products"></span>
+          <span class="plate-cap"><span class="plate-no">02</span><span class="plate-name">Akla w Herfa</span><span class="plate-kind">Food and crafts</span></span>
+        </a></li>
         <li><a class="plate" href="#hne-futures">
           <span class="frame"><img src="img/hne_6.jpg" width="450" height="1000" alt="HNE Futures map of charging stations"></span>
-          <span class="plate-cap"><span class="plate-no">02</span><span class="plate-name">HNE Futures</span><span class="plate-kind">EV charging</span></span>
+          <span class="plate-cap"><span class="plate-no">03</span><span class="plate-name">HNE Futures</span><span class="plate-kind">EV charging</span></span>
         </a></li>
         <li><a class="plate" href="#stylist">
           <span class="frame"><img src="img/style_0.jpg" width="460" height="996" alt="Stylist bookings screen"></span>
-          <span class="plate-cap"><span class="plate-no">03</span><span class="plate-name">Stylist</span><span class="plate-kind">Booking</span></span>
+          <span class="plate-cap"><span class="plate-no">04</span><span class="plate-name">Stylist</span><span class="plate-kind">Booking</span></span>
         </a></li>
         <li><a class="plate" href="#afiti">
           <span class="frame"><img src="img/afiti_1.jpg" width="460" height="995" alt="Afiti health services screen"></span>
-          <span class="plate-cap"><span class="plate-no">04</span><span class="plate-name">Afiti</span><span class="plate-kind">Healthcare</span></span>
+          <span class="plate-cap"><span class="plate-no">05</span><span class="plate-name">Afiti</span><span class="plate-kind">Healthcare</span></span>
         </a></li>
         <li><a class="plate" href="#rashed">
           <span class="frame"><img src="img/rashed_0.jpg" width="460" height="818" alt="Rashed home screen with specializations"></span>
-          <span class="plate-cap"><span class="plate-no">05</span><span class="plate-name">Rashed</span><span class="plate-kind">Services marketplace</span></span>
+          <span class="plate-cap"><span class="plate-no">06</span><span class="plate-name">Rashed</span><span class="plate-kind">Services marketplace</span></span>
         </a></li>
       </ul>
 
       <ul class="proof reveal-group" aria-label="In numbers">
-        <li><b>7</b><span>apps live on Google Play and the App Store</span></li>
+        <li><b>8</b><span>apps live on Google Play, five also on the App Store</span></li>
         <li><b>40%</b><span>faster loading on Sahm Araby</span></li>
         <li><b>95%</b><span>faster book loading on Dr Omar Kamel</span></li>
         <li><b>16</b><span>feature modules in Eagle</span></li>
@@ -934,14 +941,14 @@ code { font-family: var(--mono); font-size: .92em; }
     <div class="wrap">
       <header class="sec-head reveal">
         <h2 id="work-title">Selected work</h2>
-        <p>Five apps that are live on the stores today, shown with their store screens.</p>
+        <p>Six apps that are live on the stores today, shown with their store screens.</p>
       </header>
 
       <!-- 01 EV Cozmo (lead story) -->
       <article class="case case--lead" id="ev-cozmo" aria-labelledby="ev-cozmo-title">
         <div class="case-text">
           <div class="case-intro reveal">
-            <p class="case-meta label"><span class="case-no">01 / 05</span><span>Built at HNE Futures, full time</span></p>
+            <p class="case-meta label"><span class="case-no">01 / 06</span><span>Built at HNE Futures, full time</span></p>
             <div class="case-title">
               <img src="img/ev_icon.jpg" width="192" height="192" alt="" loading="lazy" decoding="async">
               <h3 id="ev-cozmo-title">EV Cozmo</h3>
@@ -979,11 +986,49 @@ code { font-family: var(--mono); font-size: .92em; }
         </div>
       </article>
 
-      <!-- 02 HNE Futures -->
+      <!-- 02 Akla w Herfa -->
+      <article class="case" id="akla-w-herfa" aria-labelledby="akla-w-herfa-title">
+        <div class="case-text">
+          <div class="case-intro reveal">
+            <p class="case-meta label"><span class="case-no">02 / 06</span><span>Multi-vendor marketplace</span></p>
+            <div class="case-title">
+              <img src="img/akla_icon.jpg" width="192" height="192" alt="" loading="lazy" decoding="async">
+              <h3 id="akla-w-herfa-title">Akla w Herfa</h3>
+            </div>
+            <p class="case-deck">A marketplace for home-cooked food and handmade crafts in Saudi Arabia.</p>
+          </div>
+          <ul class="case-points reveal-group">
+            <li>Customer, vendor, courier and admin roles in one codebase</li>
+            <li>Online payment, courier tracking on the map, chat and refunds</li>
+            <li>Riverpod, GetIt and Dio in Clean Architecture</li>
+            <li>GitHub Actions releases with Shorebird over-the-air updates</li>
+          </ul>
+          <div class="case-links reveal">
+            <a class="btn" href="https://play.google.com/store/apps/details?id=com.a.quality.scope.ltd.froductive_families" aria-label="Akla w Herfa on Google Play">Google Play <svg class="i i-ext" aria-hidden="true"><use href="#i-ext"/></svg></a>
+            <a class="btn" href="https://apps.apple.com/sa/app/id6476512179" aria-label="Akla w Herfa on the App Store">App Store <svg class="i i-ext" aria-hidden="true"><use href="#i-ext"/></svg></a>
+          </div>
+        </div>
+        <div class="shots shots--3 reveal-group">
+          <figure class="shot">
+            <div class="frame"><img src="img/akla_0.jpg" width="460" height="818" alt="Akla w Herfa customer home with categories and popular products" loading="lazy" decoding="async"></div>
+            <figcaption>Customer home</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="frame"><img src="img/akla_1.jpg" width="460" height="818" alt="Akla w Herfa vendor screen for adding a product" loading="lazy" decoding="async"></div>
+            <figcaption>Vendor: add a product</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="frame"><img src="img/akla_2.jpg" width="460" height="818" alt="Akla w Herfa courier home with today’s earnings" loading="lazy" decoding="async"></div>
+            <figcaption>Courier home</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- 03 HNE Futures -->
       <article class="case" id="hne-futures" aria-labelledby="hne-futures-title">
         <div class="case-text">
           <div class="case-intro reveal">
-            <p class="case-meta label"><span class="case-no">02 / 05</span><span>Built at HNE Futures, full time</span></p>
+            <p class="case-meta label"><span class="case-no">03 / 06</span><span>Built at HNE Futures, full time</span></p>
             <div class="case-title">
               <img src="img/hne_icon.jpg" width="192" height="192" alt="" loading="lazy" decoding="async">
               <h3 id="hne-futures-title">HNE Futures</h3>
@@ -1015,11 +1060,11 @@ code { font-family: var(--mono); font-size: .92em; }
         </div>
       </article>
 
-      <!-- 03 Stylist -->
+      <!-- 04 Stylist -->
       <article class="case" id="stylist" aria-labelledby="stylist-title">
         <div class="case-text">
           <div class="case-intro reveal">
-            <p class="case-meta label"><span class="case-no">03 / 05</span><span>Service provider app</span></p>
+            <p class="case-meta label"><span class="case-no">04 / 06</span><span>Service provider app</span></p>
             <div class="case-title">
               <img src="img/style_icon.jpg" width="192" height="192" alt="" loading="lazy" decoding="async">
               <h3 id="stylist-title">Stylist</h3>
@@ -1052,11 +1097,11 @@ code { font-family: var(--mono); font-size: .92em; }
         </div>
       </article>
 
-      <!-- 04 Afiti -->
+      <!-- 05 Afiti -->
       <article class="case" id="afiti" aria-labelledby="afiti-title">
         <div class="case-text">
           <div class="case-intro reveal">
-            <p class="case-meta label"><span class="case-no">04 / 05</span><span>Healthcare and pharmacy</span></p>
+            <p class="case-meta label"><span class="case-no">05 / 06</span><span>Healthcare and pharmacy</span></p>
             <div class="case-title">
               <img src="img/afiti_icon.jpg" width="192" height="192" alt="" loading="lazy" decoding="async">
               <h3 id="afiti-title">Afiti</h3>
@@ -1089,11 +1134,11 @@ code { font-family: var(--mono); font-size: .92em; }
         </div>
       </article>
 
-      <!-- 05 Rashed -->
+      <!-- 06 Rashed -->
       <article class="case" id="rashed" aria-labelledby="rashed-title">
         <div class="case-text">
           <div class="case-intro reveal">
-            <p class="case-meta label"><span class="case-no">05 / 05</span><span>Services marketplace</span></p>
+            <p class="case-meta label"><span class="case-no">06 / 06</span><span>Services marketplace</span></p>
             <div class="case-title">
               <img src="img/rashed_icon.jpg" width="192" height="192" alt="" loading="lazy" decoding="async">
               <h3 id="rashed-title">Rashed</h3>
@@ -1127,7 +1172,7 @@ code { font-family: var(--mono); font-size: .92em; }
       <div class="more">
         <header class="more-head reveal">
           <h3>More client work</h3>
-          <p>Two more of the seven live apps, and a ride-booking app.</p>
+          <p>Two more of the eight live apps, and a ride-booking app.</p>
         </header>
         <ul class="clients reveal-group">
           <li class="client">
